@@ -1,0 +1,9 @@
+内部クロックは Note Repeat、Arp、ローカルの Step パターンを同期します。Tempo で速さを設定し、Play と Stop でローカルパターンを操作します。
+
+別の音楽アプリに同期するには、外部 MIDI クロックの入力を選び、そのアプリから Manager のクロック入力に送信します。テンポは受信したクロックに従います。送信側が MIDI Start、Continue、Stop を送る場合は、ローカルパターンの再生も制御できます。
+
+Windows ではトレイの MIDI > 外部 MIDI から「外部入力」を選びます。入力に Deluxe Mikro Manager Send を選んだ場合は、音楽アプリの Deluxe Mikro Manager MIDI 出力へクロックを送ってください。
+
+Android では設定で「外部 MIDI クロック」を選び、音楽アプリから Manager の MIDI Clock 入力へクロックを送ってください。
+
+録音または編集したローカルパターンは MIDI として自動保存されます。音は音源アプリから出力されます。

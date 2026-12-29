@@ -1,0 +1,21 @@
+Enregistrer un motif local
+
+1. Choisissez Pad Mode, Keyboard ou Chords.
+2. Appuyez sur Rec, jouez vos notes, puis appuyez de nouveau sur Rec pour terminer l’enregistrement.
+3. Utilisez Play et Stop pour lire le motif local.
+
+Créer un motif avec Step
+
+1. Choisissez un son, puis appuyez sur Step.
+2. Touchez les pads pour ajouter ou retirer des pas. Le premier pas d’un motif vide lance la lecture lorsqu’une horloge est disponible.
+3. Maintenez un pas, choisissez Velocity, Length ou Chance avec les flèches, puis tournez l’encodeur. Shift augmente le pas de réglage. Relâchez le pad pour revenir au motif.
+
+Les motifs locaux sont sauvegardés automatiquement en MIDI avec leurs notes, vélocités et durées. Votre application instrument produit le son.
+
+Sous Windows, ouvrez Données > Sauvegardes de motifs MIDI > Ouvrir le dossier. Les fichiers se trouvent dans Documents / Deluxe Mikro Manager / MIDI Autosave. Séquenceur pas à pas > Enregistrer un fichier MIDI… dans l’icône de notification exporte une copie supplémentaire à l’emplacement choisi.
+
+Sous Android, ouvrez Motifs et choisissez Partager le dernier MIDI. Les sauvegardes sont dans Downloads / Deluxe Mikro Manager / MIDI Autosave.
+
+Ouvrez une sauvegarde MIDI dans votre application musicale et choisissez un instrument pour continuer. La création d’un nouveau motif local conserve les sauvegardes précédentes dans leur dossier.
+
+Ces étapes concernent le motif local de Manager. Avec les commandes Live connectées sous Windows, Play, Stop et Rec pilotent le transport de Live et Step édite un clip Live.

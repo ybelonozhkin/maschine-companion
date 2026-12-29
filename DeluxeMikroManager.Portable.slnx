@@ -1,0 +1,16 @@
+<Solution>
+ <Folder Name="/src/" />
+ <Folder Name="/src/Diagnostics/">
+  <Project Path="src/Diagnostics/DeluxeMikroManager.Diagnostics.csproj" />
+ </Folder>
+ <Folder Name="/tests/" />
+ <Folder Name="/tests/Diagnostics/">
+  <Project Path="tests/Diagnostics/DeluxeMikroManager.Diagnostics.Tests.csproj" />
+ </Folder>
+ <Project Path="src/Engine/DeluxeMikroManager.Engine.csproj" />
+ <Project Path="src/Live/DeluxeMikroManager.Live.csproj" />
+ <Project Path="src/Localization/DeluxeMikroManager.Localization.csproj" />
+ <Project Path="tests/Engine/DeluxeMikroManager.Engine.Tests.csproj" />
+ <Project Path="tests/Live/DeluxeMikroManager.Live.Tests.csproj" />
+ <Project Path="tests/Localization/DeluxeMikroManager.Localization.Tests.csproj" />
+</Solution>

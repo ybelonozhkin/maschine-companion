@@ -1,0 +1,9 @@
+L’horloge interne synchronise Note Repeat, Arp et le motif Step local. Tempo règle sa vitesse. Play et Stop contrôlent le motif local.
+
+Pour suivre une autre application musicale, choisissez une entrée d’horloge MIDI externe et envoyez-y l’horloge de cette application. Le rythme suit l’horloge reçue. Si l’application envoie MIDI Start, Continue et Stop, ces messages commandent la lecture locale.
+
+Sous Windows, choisissez MIDI > MIDI externe > Entrée externe dans l’icône de notification. Avec Deluxe Mikro Manager Send comme entrée, envoyez l’horloge depuis votre application vers sa sortie MIDI Deluxe Mikro Manager.
+
+Sous Android, choisissez Horloge MIDI externe dans Réglages et envoyez l’horloge vers l’entrée MIDI Clock de Manager.
+
+Les motifs locaux enregistrés ou modifiés sont sauvegardés automatiquement en MIDI. Votre application instrument produit le son.

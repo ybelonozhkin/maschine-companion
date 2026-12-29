@@ -1,0 +1,7 @@
+<Project><PropertyGroup>
+  <!-- Change only for an agreed release; development builds have separate IDs. -->
+  <ProductVersion>1.0.0</ProductVersion>
+  <Version>$(ProductVersion)</Version>
+  <AssemblyVersion>$(ProductVersion).0</AssemblyVersion>
+  <FileVersion>$(ProductVersion).0</FileVersion>
+</PropertyGroup></Project>

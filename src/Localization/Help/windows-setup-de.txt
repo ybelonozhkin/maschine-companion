@@ -1,0 +1,5 @@
+Ihre Instrumenten-App erzeugt den Klang. Öffnen Sie Deluxe Mikro Manager und verbinden Sie Mikro über USB. Schalten Sie auf Controller den Controller-Standby aus. Wählen Sie Deluxe Mikro Manager als MIDI-Eingang des Instruments. Schalten Sie in einer DAW die Instrumentenspur aufnahmebereit oder aktivieren Sie Monitoring.
+
+Controller enthält Standby, Anzeige, Pad-Farbe und Maschine-Tasteneinstellungen. MIDI enthält Kanal, Aftertouch und Keyboard-Arp-Notenlänge. Daten öffnet Patterns, Protokolle und Einstellungen. Autostart steuert den Start bei der Windows-Anmeldung. Language und Manager pausieren befinden sich im Navigationsbereich.
+
+Prüfen Sie für die Live-Steuerung die User Library auf der Seite Ableton Live und wählen Sie Skript installieren oder aktualisieren. Stellen Sie in Live Control Surface auf Deluxe Mikro Manager, Input auf Deluxe Mikro Manager und Output auf None. Aktivieren Sie Track für diesen Eingang und in Manager Automatisch mit Ableton Live verbinden.

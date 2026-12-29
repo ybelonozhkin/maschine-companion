@@ -5,7 +5,7 @@ import types
 import unittest
 from unittest.mock import Mock, patch
 
-root = pathlib.Path(__file__).parents[1] / "ableton/MikroCompanion"
+root = pathlib.Path(__file__).parents[1] / "integrations/ableton/Deluxe_Mikro_Manager"
 package = types.ModuleType("step_test")
 package.__path__ = [str(root)]
 sys.modules["step_test"] = package

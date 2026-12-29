@@ -1,4 +1,4 @@
-param([string]$SdkPath)
+param([string]$SdkPath,[ValidateSet('development','github')][string]$Channel='development')
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -29,7 +29,7 @@ $commands = @"
 @echo off
 call "$visualStudio\VC\Auxiliary\Build\vcvars64.bat" >nul
 if errorlevel 1 exit /b 1
-cl /nologo /std:c++20 /EHsc /MD /LD /I "$generated" /I "$windowsSdk\Include\10.0.26100.0\cppwinrt" "$projectRoot\src\native\CompanionMidi.cpp" /Fo"$projectRoot\bin\CompanionMidi.obj" /Fe"$projectRoot\bin\CompanionMidi.dll" /link windowsapp.lib
+cl /nologo /std:c++20 /EHsc /MD /GS /guard:cf /LD /I "$generated" /I "$windowsSdk\Include\10.0.26100.0\cppwinrt" "$projectRoot\native\windows-midi\CompanionMidi.cpp" /Fo"$projectRoot\bin\CompanionMidi.obj" /Fe"$projectRoot\bin\CompanionMidi.dll" /link /guard:cf /DYNAMICBASE /NXCOMPAT /HIGHENTROPYVA windowsapp.lib
 "@
 $commandFile = Join-Path $projectRoot 'bin\build-native-midi.cmd'
 Set-Content -LiteralPath $commandFile -Value $commands -Encoding ASCII
@@ -37,4 +37,4 @@ Set-Content -LiteralPath $commandFile -Value $commands -Encoding ASCII
 if ($LASTEXITCODE -ne 0) { throw 'Native MIDI bridge compilation failed.' }
 Copy-Item -LiteralPath (Join-Path $SdkPath 'runtimes\win-x64\native\Windows.Devices.Midi2.dll') -Destination bin
 Copy-Item -LiteralPath (Join-Path $SdkPath 'runtimes\win-x64\native\Windows.Devices.Midi2.pri') -Destination bin
-& (Join-Path $PSScriptRoot 'Build-Companion.ps1')
+& (Join-Path $PSScriptRoot 'Build-Companion.ps1') -Channel $Channel

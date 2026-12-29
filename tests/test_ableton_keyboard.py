@@ -4,13 +4,39 @@ import types
 import unittest
 from unittest.mock import patch
 
-path = pathlib.Path(__file__).parents[1] / "ableton/MikroCompanion/keyboard.py"
+path = pathlib.Path(__file__).parents[1] / "integrations/ableton/Deluxe_Mikro_Manager/keyboard.py"
 spec = importlib.util.spec_from_file_location("keyboard_test", path)
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
 
 class KeyboardTests(unittest.TestCase):
+    def test_middle_c_reset_and_plain_octave_reset_keep_scale_and_other_tracks(self):
+        song = self.song()
+        song.root_note, song.scale_name = 5, "Minor"
+        keyboard = module.Keyboard()
+        keyboard.starts.update(a=89, b=73)
+        keyboard.reset(song, "a")
+        self.assertEqual(keyboard.start(song, "a"), 41)
+        self.assertEqual(song.root_note, 5)
+        keyboard.reset(song, "a", middle_c=True)
+        self.assertEqual(keyboard.start(song, "a"), 60)
+        self.assertEqual(song.root_note, 0)
+        self.assertEqual(keyboard.starts["b"], 73)
+        self.assertEqual(song.scale_name, "Minor")
+        self.assertTrue(song.scale_mode)
+
+    def test_full_scale_packet_is_separate_from_layout_and_handshake(self):
+        song = self.song()
+        keyboard = module.Keyboard()
+        self.assertEqual(keyboard.scale_packet(song, 7),
+                         "MKS1 7 0 1 0,2,4,5,7,9,11 TWFqb3I= ready")
+        song.scale_intervals = (0, 2, 4, 7, 9)
+        self.assertIn("0,2,4,7,9", keyboard.scale_packet(song, 7))
+        for invalid in ((), (0, 2, 2), (0, -1), (1, 2), (0, 12)):
+            song.scale_intervals = invalid
+            self.assertIsNone(keyboard.scale_packet(song, 7))
+
     def song(self):
         return types.SimpleNamespace(root_note=0, scale_name="Major", scale_mode=True,
                                      scale_intervals=(0, 2, 4, 5, 7, 9, 11), tracks=[])

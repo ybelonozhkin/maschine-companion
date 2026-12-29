@@ -1,0 +1,5 @@
+Your instrument app supplies the sound. Open Deluxe Mikro Manager and connect Mikro by USB. On Controller, turn off Controller standby. In your instrument, select Deluxe Mikro Manager as a MIDI input. In a DAW, arm the instrument track or enable monitoring.
+
+Controller contains standby, screen, pad color and Maschine button settings. MIDI contains channel, aftertouch and Keyboard Arp note length. Data opens recordings, logs and settings. Start up controls Windows sign-in startup. Language and Pause manager are in the navigation pane.
+
+For Ableton Live controls, check the User Library location on the Ableton Live page and choose Install or update script. In Live, set a Control Surface row to Deluxe Mikro Manager, with Deluxe Mikro Manager as Input and None as Output. Enable Track for that input. In Manager, turn on Automatically connect to Ableton Live.

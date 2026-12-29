@@ -1,0 +1,5 @@
+音は音源アプリから出力されます。Deluxe Mikro Manager を開き、Mikro を USB で接続します。「コントローラー」で「コントローラーの待機」をオフにし、音源の MIDI 入力に Deluxe Mikro Manager を選びます。DAW では音源トラックを録音待機にするか、モニタリングを有効にしてください。
+
+「コントローラー」ではスタンバイ、画面、パッドの色、Maschine ボタンを設定できます。MIDI にはチャンネル、アフタータッチ、Keyboard Arp のノート長があります。「データ」から録音、ログ、設定を開けます。「起動」は Windows サインイン時の起動を設定します。Language と「Managerを一時停止」はナビゲーションペインにあります。
+
+Ableton Live を操作するには、Ableton Live ページで User Library の場所を確認し、「スクリプトをインストールまたは更新」を選びます。Live の Control Surface を Deluxe Mikro Manager、Input を Deluxe Mikro Manager、Output を None に設定し、その入力の Track を有効にします。Manager で「Ableton Live に自動接続」をオンにします。

@@ -1,0 +1,24 @@
+{
+  "Windows": [
+    "windows-app-sdk-terms.txt",
+    "windows-app-sdk-NOTICE.txt",
+    "community-toolkit-MIT.txt",
+    "cswinrt-MIT.txt",
+    "dotnet-runtime-MIT.txt",
+    "dotnet-runtime-THIRD-PARTY-NOTICES.txt",
+    "webview2-sdk-terms.txt",
+    "webview2-NOTICE.txt",
+    "microsoft-midi-MIT.txt",
+    "cppwinrt-MIT.txt",
+    "helvetica-x11-LICENSE.txt",
+    "additional-copyright-notices.txt"
+  ],
+  "Android": [
+    "android-material-NOTICES.txt",
+    "material-icons-Apache-2.0.txt",
+    "dotnet-android-MIT.txt",
+    "dotnet-android-THIRD-PARTY-NOTICES.txt",
+    "helvetica-x11-LICENSE.txt",
+    "additional-copyright-notices.txt"
+  ]
+}

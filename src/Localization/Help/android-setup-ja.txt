@@ -1,0 +1,7 @@
+音は音源アプリから出力されます。USB ホスト接続で Mikro を Android デバイスにつないでください。必要に応じて、給電対応の USB ハブをご利用ください。Deluxe Mikro Manager を開き、「Mikro を接続」をタップして USB アクセスを許可します。
+
+MIDI 音源アプリを開き、入力に Deluxe Mikro Manager を選びます。音源アプリの使用中も Manager が接続を維持します。「コントローラー」には演奏操作、「設定」には MIDI と表示の設定があります。
+
+設定または上部メニューの Language で言語を選びます。「システムの既定」にすると、対応する翻訳がある場合はデバイスの言語に従います。対応する Android バージョンでは、アプリ内の選択と Android のアプリ言語設定が同期します。
+
+「パターン」でローカルパターンの操作や MIDI の共有ができます。バックアップは Downloads / Deluxe Mikro Manager / MIDI Autosave に保存されます。「最新のMIDIを共有」で Android の共有メニューが開きます。

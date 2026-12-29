@@ -1,0 +1,9 @@
+<resources>
+  <attr name="dmmTextButtonStyle" format="reference" />
+  <style name="Theme.DeluxeMikroManager" parent="Theme.Material3.DayNight.NoActionBar">
+    <item name="materialCardViewStyle">@style/Widget.Material3.CardView.Filled</item>
+    <item name="dmmTextButtonStyle">@style/Widget.Material3.Button.TextButton</item>
+    <item name="android:windowLightStatusBar">?attr/isLightTheme</item>
+    <item name="android:windowActionModeOverlay">true</item>
+  </style>
+</resources>

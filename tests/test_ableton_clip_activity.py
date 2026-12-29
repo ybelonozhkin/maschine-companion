@@ -4,7 +4,7 @@ import types
 import unittest
 from unittest.mock import Mock
 
-path = pathlib.Path(__file__).parents[1] / "ableton/MikroCompanion/clip_activity.py"
+path = pathlib.Path(__file__).parents[1] / "integrations/ableton/Deluxe_Mikro_Manager/clip_activity.py"
 spec = importlib.util.spec_from_file_location("clip_activity_test", path)
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
@@ -67,6 +67,34 @@ class ClipTests(unittest.TestCase):
         clip.playing_position = 0.2
         activity.update(song, track, 36)
         self.assertEqual(sorted(call.args[0] for call in pulse.call_args_list), [36, 37, 38])
+
+    def test_interval_includes_all_simultaneous_starts_and_excludes_previous_boundary(self):
+        activity, clip, track, song, pulse, log, clock = self.setup_clip([
+            note(36, 0.25), note(37, 0.25), note(38, 0.26)])
+        activity.update(song, track, 36)
+        clip.playing_position = 0.25
+        clock.return_value = 10.125
+        activity.update(song, track, 36)
+        self.assertEqual(sorted(call.args[0] for call in pulse.call_args_list), [36, 37])
+        pulse.reset_mock()
+        clip.playing_position = 0.26
+        clock.return_value = 10.13
+        activity.update(song, track, 36)
+        pulse.assert_called_once_with(38)
+        activity.update(song, track, 36)
+        pulse.assert_called_once_with(38)
+        log.assert_not_called()
+
+    def test_seek_keeps_sustained_earlier_note_without_flashing_skipped_short_notes(self):
+        activity, clip, track, song, pulse, log, clock = self.setup_clip([
+            note(36, 0, 4), note(37, 1), note(38, 2), note(39, 3)])
+        activity.update(song, track, 36)
+        pulse.reset_mock()
+        clip.playing_position = 2.5
+        clock.return_value = 10.1
+        activity.update(song, track, 36)
+        pulse.assert_called_once_with(36)
+        log.assert_not_called()
 
     def test_muted_zero_velocity_and_zero_probability_notes_do_not_flash(self):
         activity, clip, track, song, pulse, _, clock = self.setup_clip([

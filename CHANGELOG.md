@@ -4,6 +4,32 @@ All notable changes are documented here, using [Keep a Changelog](https://keepac
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-29
+
+### Added
+
+- A Windows installer for GitHub downloads. Updates keep settings, device profiles and MIDI backups.
+
+- Experimental Android support for playing MIDI instruments over USB, with shared sequencing and MIDI backups.
+- Experimental Chords with scale-based harmonies, chord banks, inversions, Arp and Strum.
+- Step editing by holding a pad, adjustable Keyboard Arp note length, pad colors and automatic MIDI backups.
+- Windows settings with controller, MIDI and Live setup, local diagnostics and a language picker. Interface and quick help are available in 13 languages.
+- Standalone playing on Windows without Native Instruments software.
+- Live clip editing with Events, including note selection, navigation, copy and paste. Notes captures recent MIDI.
+
+### Changed
+
+- Maschine Companion is now Deluxe Mikro Manager. The MIDI ports and Live script use the new name.
+- Hold Maschine to switch between standby and playing. Automatic Live integration can be switched on or off.
+- In Keyboard, press the encoder to reset the octave or hold Shift and press it to return to middle C.
+- Root notes use a brighter shade of the pad color. Lighting stays on when Live closes.
+
+### Fixed
+
+- Updated Android USB device detection for Android 13 and later.
+- Improved pad feedback at fast repeat rates, Smart Strip response and recovery after reconnecting.
+- Improved device navigation inside Drum Racks and selection of all clip notes in Events.
+
 ## [0.6.0] - 2026-11-03
 
 ### Fixed

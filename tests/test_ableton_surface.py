@@ -10,7 +10,7 @@ from unittest.mock import Mock, patch
 class BaseSurface:
     def __init__(self, song):
         self._song = song
-        self._application = LiveNode(view=LiveNode(focused_document_view="Session"))
+        self._application = LiveNode(view=LiveNode(focused_document_view="Session", show_view=Mock()))
         self._c_instance = Mock()
         self.set_feedback_channels = Mock()
         self.set_controlled_track = Mock()
@@ -62,10 +62,10 @@ class Button:
             raise RuntimeError("Control created outside component_guard")
 
     def add_value_listener(self, callback):
-        pass
+        self.callback = callback
 
 
-directory = pathlib.Path(__file__).parents[1] / "ableton" / "MikroCompanion"
+directory = pathlib.Path(__file__).parents[1] / "integrations" / "ableton" / "Deluxe_Mikro_Manager"
 package = types.ModuleType("mikro_surface_test")
 package.__path__ = [str(directory)]
 framework = types.ModuleType("_Framework")
@@ -115,6 +115,141 @@ class LiveNode:
 
 
 class SurfaceTests(unittest.TestCase):
+    def test_capture_midi_button_uses_live_capture_when_available(self):
+        song = self.song_with_track()
+        song.can_capture_midi, song.capture_midi = False, Mock()
+        surface, connection = self.make_surface(song)
+        surface._capture_button.callback(127)
+        song.capture_midi.assert_not_called()
+        song.can_capture_midi = True
+        surface._capture_button.callback(127)
+        surface._capture_button.callback(0)
+        song.capture_midi.assert_called_once_with()
+        packets = [call.args[0] for call in connection.sendto.call_args_list]
+        self.assertTrue(any(packet.startswith(b'MCA1 ') and b' 1 ready' in packet for packet in packets))
+        surface._manager_active = False
+        surface._capture_button.callback(127)
+        song.capture_midi.assert_called_once_with()
+
+    def test_events_reveals_clip_from_overlay_and_empty_slot_stays_empty(self):
+        song = self.song_with_track()
+        track = song.view.selected_track
+        clip = LiveNode(is_midi_clip=True, canonical_parent=track, get_selected_notes_extended=Mock(return_value=[]), get_all_notes_extended=Mock(return_value=[]))
+        song.view.detail_clip = clip
+        surface, _ = self.make_surface(song)
+        shown = set()
+        surface._application.view.show_view = Mock(side_effect=shown.add)
+        surface._application.view.is_view_visible = lambda name: name in shown
+        surface._browser.enabled = True
+        surface._events_action('toggle')
+        self.assertEqual(shown, {'Detail', 'Detail/Clip'})
+        self.assertTrue(surface._selection.enabled)
+        self.assertFalse(surface._browser.enabled)
+        surface._events_action('toggle')
+        self.assertFalse(surface._selection.enabled)
+        song.view.detail_clip = None
+        slot = LiveNode(canonical_parent=track, has_clip=False, create_clip=Mock())
+        song.view.highlighted_clip_slot = slot
+        surface._events_action('toggle')
+        slot.create_clip.assert_not_called()
+        self.assertIsNone(song.view.detail_clip)
+        self.assertFalse(surface._selection.enabled)
+
+    def test_passive_script_without_manager_only_observes_ownership(self):
+        surface, connection = self.make_surface(self.song_with_track())
+        surface._manager_active = False
+        surface._manager_until = 0
+        surface._rewire = Mock()
+        surface._follow_recording_clip = Mock()
+        play = Mock()
+        guarded = surface._managed(play)
+        with patch.object(surface_module.time, 'monotonic', return_value=10):
+            surface.update_display()
+            guarded(127)
+        surface._rewire.assert_not_called()
+        surface._follow_recording_clip.assert_not_called()
+        play.assert_not_called()
+        packets = [call.args[0] for call in connection.sendto.call_args_list]
+        self.assertEqual(len(packets), 1)
+        self.assertTrue(packets[0].startswith(b'MH1 '))
+        self.assertFalse(surface._manager_active)
+
+    def test_all_registered_controls_are_passive_without_a_lease(self):
+        surface, _ = self.make_surface(self.song_with_track())
+        surface._manager_active = False
+        controls = [value for value in vars(surface).values() if isinstance(value, Button)]
+        self.assertGreater(len(controls), 40)
+        for control in controls:
+            control.callback(127)
+        self.assertFalse(surface.song().is_playing)
+        self.assertFalse(surface._pattern.enabled)
+        self.assertFalse(surface._devices.enabled)
+        self.assertFalse(surface._browser.enabled)
+        self.assertFalse(surface._mixer.enabled)
+
+    def test_manager_lease_activation_expiry_and_passive_reconnection(self):
+        surface, connection = self.make_surface(self.song_with_track())
+        surface._manager_active = False
+        surface._manager_until = 0
+        reply = ('MA1 {} 1 ready'.format(surface._manager_session).encode('ascii'), ('127.0.0.1', 39473))
+        connection.recvfrom.side_effect = [reply, BlockingIOError]
+        with patch.object(surface_module.time, 'monotonic', return_value=10):
+            surface.update_display()
+        self.assertTrue(surface._manager_active)
+        self.assertTrue(any(call.args[0].startswith(b'MC8 ') for call in connection.sendto.call_args_list))
+        connection.recvfrom.side_effect = BlockingIOError
+        with patch.object(surface_module.time, 'monotonic', return_value=12.1):
+            surface.update_display()
+        self.assertFalse(surface._manager_active)
+        self.assertFalse(surface._listeners)
+        connection.reset_mock()
+        with patch.object(surface_module.time, 'monotonic', return_value=13):
+            surface.update_display()
+        self.assertTrue(all(call.args[0].startswith(b'MH1 ') for call in connection.sendto.call_args_list))
+
+    def test_stale_foreign_and_disabled_leases_cannot_activate_script(self):
+        surface, connection = self.make_surface(self.song_with_track())
+        surface._manager_active = False
+        surface._manager_until = 0
+        valid = 'MA1 {} 1 ready'.format(surface._manager_session).encode('ascii')
+        connection.recvfrom.side_effect = [
+            (valid, ('127.0.0.1', 12345)),
+            (b'MA1 0 1 ready', ('127.0.0.1', 39473)),
+            ('MA1 {} 0 ready'.format(surface._manager_session).encode('ascii'), ('127.0.0.1', 39473)),
+            BlockingIOError]
+        with patch.object(surface_module.time, 'monotonic', return_value=10):
+            surface.update_display()
+        self.assertFalse(surface._manager_active)
+
+    def test_absent_manager_socket_errors_are_quiet_and_recover(self):
+        surface, connection = self.make_surface(self.song_with_track())
+        surface._manager_active = False
+        surface._manager_until = 0
+        connection.sendto.side_effect = OSError('no listener')
+        for now in (10, 11, 12):
+            with patch.object(surface_module.time, 'monotonic', return_value=now):
+                surface.update_display()
+        self.assertIsNone(surface._last_error)
+        self.assertFalse(any('unavailable' in m for m in surface.messages))
+        connection.sendto.side_effect = None
+        connection.recvfrom.side_effect = [
+            ('MA1 {} 1 ready'.format(surface._manager_session).encode('ascii'), ('127.0.0.1', 39473)), BlockingIOError]
+        with patch.object(surface_module.time, 'monotonic', return_value=13):
+            surface.update_display()
+        self.assertTrue(surface._manager_active)
+        self.assertIsNone(surface._last_error)
+
+    def test_property_write_failure_does_not_switch_events_to_pad_banks(self):
+        surface, _ = self.make_surface(self.song_with_track())
+        surface.update_display = Mock()
+        surface._selection.enabled = True
+        surface._selection.page = 1
+        surface._selection.property_turn = Mock(side_effect=ValueError("Invalid note velocity 0"))
+        surface._events_action("property_turn", -1)
+        self.assertTrue(surface._selection.enabled)
+        self.assertEqual(surface._selection.page, 1)
+        self.assertTrue(any("Invalid note velocity" in message for message in surface.messages))
+
     def test_disconnect_releases_remaining_resources_after_cleanup_error(self):
         for failing in ("pattern", "activity", "listeners", "socket"):
             with self.subTest(failing=failing):
@@ -151,6 +286,19 @@ class SurfaceTests(unittest.TestCase):
                 self.assertEqual(packet[0], "MC8")
                 self.assertEqual(int(packet[6]), surface._feedback_epoch)
                 self.assertEqual(packet[13:16], expected)
+
+    def test_ownership_change_is_published_before_the_next_heartbeat(self):
+        surface, connection = self.make_surface(self.song_with_track())
+        with patch.object(feedback_module, "inspect_song", side_effect=[(False, 0, False), (True, 1, False)]):
+            for now, dirty in ((10, False), (10.4, True), (10.51, False)):
+                surface._state_dirty = dirty
+                connection.reset_mock()
+                with patch.object(surface_module.time, "monotonic", return_value=now):
+                    surface.update_display()
+            packets = [call.args[0].decode("ascii").split() for call in connection.sendto.call_args_list]
+            state = [packet for packet in packets if packet[0] == "MC8"]
+            self.assertEqual(len(state), 1)
+            self.assertEqual(state[0][13:16], ["1", "1", "0"])
 
     def test_track_display_name_follows_unicode_rename(self):
         song = self.song_with_track()
@@ -190,8 +338,11 @@ class SurfaceTests(unittest.TestCase):
 
     def make_surface(self, song):
         fake_socket = Mock()
+        fake_socket.recvfrom.side_effect = BlockingIOError
         with patch.object(surface_module.socket, "socket", return_value=fake_socket):
-            surface = surface_module.MikroCompanion(song)
+            surface = surface_module.DeluxeMikroManager(song)
+        surface._manager_active = True
+        surface._manager_until = float("inf")
         return surface, fake_socket
 
     def song_with_track(self, color=0x0000FF):
@@ -466,7 +617,7 @@ class SurfaceTests(unittest.TestCase):
             self.assertEqual(surface._keyboard.enabled, keyboard_mode)
             self.assertIs(surface._selection.clip, clip)
 
-    def test_events_uses_visible_clip_without_switching_live_views(self):
+    def test_events_retains_existing_clip_and_note_selection(self):
         song = self.song_with_track()
         track = song.view.selected_track
         notes = [LiveNode(note_id=1, pitch=36, start_time=0.0), LiveNode(note_id=2, pitch=36, start_time=1.0)]
@@ -507,6 +658,21 @@ class SurfaceTests(unittest.TestCase):
         surface._reset_range(127)
         self.assertEqual(surface._keyboard.start(song, surface._track), 36)
         self.assertEqual(surface._base_note(), 52)
+
+    def test_keyboard_reset_button_resets_middle_c_and_ignores_release(self):
+        song = self.song_with_track()
+        song.root_note, song.scale_name, song.scale_mode = 5, "Major", True
+        song.scale_intervals = (0, 2, 4, 5, 7, 9, 11)
+        surface, _ = self.make_surface(song)
+        surface._keyboard_mode(127)
+        track = song.view.selected_track
+        surface._keyboard.starts[track] = 89
+        surface._keyboard_reset_button.callback(0)
+        self.assertEqual(surface._keyboard.start(song, track), 89)
+        surface._keyboard_reset_button.callback(127)
+        self.assertEqual(surface._keyboard.start(song, track), 60)
+        self.assertEqual(song.root_note, 0)
+        self.assertEqual(song.scale_name, "Major")
 
     def test_keyboard_controls_follow_live_and_preserve_drum_bank(self):
         song = self.song_with_track()
@@ -685,6 +851,29 @@ class SurfaceTests(unittest.TestCase):
         self.assertEqual(good.callbacks["color"], [])
         surface._remove_listeners()
 
+    def test_fast_strip_feedback_does_not_publish_all_modes_for_each_sample(self):
+        song = self.song_with_track()
+        track = song.view.selected_track
+        parameter = LiveNode(name="Macro", value=0.0, min=0.0, max=1.0, is_enabled=True)
+        device = LiveNode(name="Rack", parameters=[parameter])
+        track.devices = [device]
+        track.view = LiveNode(selected_device=device)
+        song.view.select_device = Mock()
+        surface, connection = self.make_surface(song)
+        surface._application.view.show_view = Mock()
+        surface._devices.toggle()
+        connection.sendto.reset_mock()
+        with patch.object(surface, "update_display") as full_feedback:
+            for value in (0, 20, 80, 127):
+                surface._device_action("strip", value)
+            full_feedback.assert_not_called()
+        self.assertEqual(parameter.value, 1.0)
+        packets = [call.args[0].decode("ascii").split() for call in connection.sendto.call_args_list]
+        self.assertEqual(len(packets), 4)
+        self.assertTrue(all(packet[0] == "MDEV2" for packet in packets))
+        self.assertEqual([int(packet[11]) for packet in packets], [0, 20, 80, 127])
+        surface.disconnect()
+
     def test_device_overlay_restores_volume_without_changing_playing_modes(self):
         song = self.song_with_track()
         track = song.view.selected_track
@@ -708,6 +897,37 @@ class SurfaceTests(unittest.TestCase):
         surface._pad_mode(127)
         self.assertFalse(surface._devices.enabled)
         surface.disconnect()
+
+    def test_property_clipboard_pads_route_only_in_events(self):
+        surface, connection = self.make_surface(self.song_with_track())
+        surface._selection.enabled = True
+        surface._selection.page = 1
+        surface._selection.copy_properties = Mock(return_value=True)
+        surface._selection.paste_properties = Mock(return_value=True)
+        surface._editor.execute = Mock(return_value=False)
+        surface._edit(11)
+        surface._edit(12)
+        surface._selection.copy_properties.assert_called_once_with()
+        surface._selection.paste_properties.assert_called_once_with()
+        surface._editor.execute.assert_not_called()
+        surface._selection.enabled = False
+        surface._edit(11)
+        surface._editor.execute.assert_called_once_with(11)
+
+    def test_note_clipboard_routes_in_events_and_clip_navigation(self):
+        surface, _ = self.make_surface(self.song_with_track())
+        selection = surface._selection
+        selection.enabled = True
+        selection.copy_notes, selection.paste_notes = Mock(return_value=True), Mock(return_value=True)
+        surface._edit(11)
+        surface._edit(12)
+        selection.copy_notes.assert_called_once_with()
+        selection.paste_notes.assert_called_once_with()
+        selection.page = 2
+        surface._navigation.enabled = True
+        surface._navigation._clip = object()
+        surface._edit(11)
+        self.assertEqual(selection.copy_notes.call_count, 2)
 
     def test_clear_pad_routes_only_to_events_selection(self):
         surface, connection = self.make_surface(self.song_with_track())
@@ -739,15 +959,16 @@ class SurfaceTests(unittest.TestCase):
                 surface.update_display()
         self.assertEqual(surface._rewire.call_count, 2)
         self.assertEqual(sum("state unavailable" in m for m in surface.messages), 1)
-        connection.sendto.assert_not_called()
+        self.assertTrue(all(call.args[0].startswith(b"MH1 ") for call in connection.sendto.call_args_list))
         with patch.object(surface_module.time, "monotonic", return_value=12.2):
             surface.update_display()
         self.assertIsNone(surface._last_error)
         self.assertTrue(any("state recovered" in m for m in surface.messages))
         packets = [call.args[0] for call in connection.sendto.call_args_list]
         self.assertEqual(sum(packet.startswith(b'MO1 ') for packet in packets), 1)
-        legacy = [packet for packet in packets if not packet.startswith(b'MO1 ')]
-        self.assertEqual(len(legacy), 6)
+        legacy = [packet for packet in packets if not packet.startswith((b'MO1 ', b'MH1 '))]
+        self.assertEqual(sum(packet.startswith(b'MC8 ') for packet in legacy), 1)
+        self.assertEqual(sum(packet.startswith(b'MR2 ') for packet in legacy), 1)
         self.assertTrue(legacy[0].startswith(b'MR2 '))
 
     def test_track_color_change_without_instrument_inspection(self):

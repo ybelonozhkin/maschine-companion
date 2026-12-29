@@ -9,5 +9,27 @@ devices.ini.tmp-*
 __pycache__/
 *.pyc
 
-# Local development notes
-/docs/
+# Build output and local-only material
+/artifacts/
+
+/research/
+/docs/*
+!/docs/development/
+!/docs/user/
+*.user
+*.suo
+*.pfx
+*.keystore
+*.jks
+.vs/
+
+# Publisher inputs and local signing material
+StoreIdentity.json
+Submission.json
+CertificationNotes*.txt
+StoreListing*.md
+*.p12
+*.key
+*.pem
+.env
+.env.*

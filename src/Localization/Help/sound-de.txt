@@ -1,0 +1,11 @@
+Ihre Instrumenten-App erzeugt den Klang. Prüfen Sie die MIDI-Verbindung wie folgt.
+
+1. Wählen Sie Deluxe Mikro Manager als MIDI-Eingang Ihrer Instrumenten- oder Musik-App.
+2. Laden Sie ein Instrument und einen Klang oder ein Sample. Prüfen Sie Lautstärke und Audioausgang.
+3. Leiten Sie in einer DAW den MIDI-Eingang zur Instrumentenspur und aktivieren Sie Aufnahmebereitschaft oder Monitoring.
+4. Schalten Sie Manager pausieren aus. Schalten Sie unter Windows auch Controller-Standby aus. Verbinden Sie unter Android Mikro und erlauben Sie USB-Zugriff.
+5. Drücken Sie Pad Mode oder Keyboard und spielen Sie einige Pads. Wählen Sie für ein Sample-Instrument eine Bank mit den zugewiesenen Noten.
+
+Aktivieren Sie in Live Track für den MIDI-Eingang Deluxe Mikro Manager. Wählen Sie ihn für gewöhnliches MIDI-Spiel auf der Instrumentenspur. Die Einrichtung der Live-Steuerung steht auf der Seite Ableton Live in Manager.
+
+Folgen Sie bei Verbindungsproblemen der in Manager angezeigten Aktion. Details finden Sie unter Windows in Daten > Protokolle > Bericht anzeigen, unter Android in Info > Diagnose. Prüfen Sie einen Bericht, bevor Sie ihn an acceleratordeluxe@gmail.com senden.

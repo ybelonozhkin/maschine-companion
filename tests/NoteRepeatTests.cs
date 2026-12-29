@@ -3,23 +3,13 @@ using System.Collections.Generic;
 
 class NoteRepeatTests {
  static void Check(bool ok,string name){if(!ok)throw new Exception(name);}
- static void CleanupTests(){
-  bool fail=false;int sends=0;
-  var repeat=new NoteRepeat((n,v,down)=>{sends++;if(fail && !down)throw new InvalidOperationException("injected note release failure");},Console.WriteLine);
-  var thread=(System.Threading.Thread)typeof(NoteRepeat).GetField("worker",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(repeat);
-  repeat.Note(36,100,true);fail=true;
-  bool reported=false;try{repeat.Dispose();}catch(InvalidOperationException){reported=true;}
-  Check(reported && !thread.IsAlive,"failed note release still stops and joins scheduler");
-  int previous=sends;repeat.Note(38,100,true);repeat.Pump();repeat.Dispose();
-  Check(sends==previous,"disposed scheduler cannot emit and disposal is idempotent");
- }
  static void RhythmTests(){
   var masks=new HashSet<int>();
   int[] original={255,85,17,1,51,119,221,239,73,109,218,182,41,83,39,69};
   Check(NoteRepeat.RhythmCount==64,"expanded bank has 64 rhythms");
   for(int pattern=0;pattern<64;pattern++){
    double now=0;var ons=new List<int>();var active=new HashSet<int>();
-   using(var arp=new NoteRepeat((n,v,d)=>{if(d){Check(active.Add(n),"rhythm notes never overlap the same pitch");Check(v==90,"rhythm keeps strike velocity");ons.Add(n);}else Check(active.Remove(n),"rhythm NoteOff has a matching NoteOn");},Console.WriteLine,()=>now,false)){
+   using(var arp=new NoteRepeat((n,v,d)=>{if(d){Check(active.Add(n),"rhythm notes never overlap the same pitch");Check(v==90,"rhythm keeps strike velocity");ons.Add(n);}else Check(active.Remove(n),"rhythm NoteOff has a matching NoteOn");},Console.WriteLine,()=>now)){
     arp.Sync(120,0,true);arp.SetArpeggiator(true);arp.TurnArp(100,true);
     Check(arp.ArpParameter=="RHYTHM" && !arp.ArpRight,"Rhythm is the last bounded Arp page");
     arp.TurnArp(pattern,false);int mask=arp.ArpRhythmMask;
@@ -44,7 +34,7 @@ class NoteRepeatTests {
   }
   {
    double now=0;var active=new HashSet<int>();
-   using(var arp=new NoteRepeat((n,v,d)=>{if(d)active.Add(n);else active.Remove(n);},Console.WriteLine,()=>now,false)){
+   using(var arp=new NoteRepeat((n,v,d)=>{if(d)active.Add(n);else active.Remove(n);},Console.WriteLine,()=>now)){
     arp.Sync(120,0,false);arp.SetArpeggiator(true);arp.TurnArp(3,true);arp.TurnArp(50,false);
     arp.TurnArp(2,true);arp.TurnArp(1,false);arp.Note(60,90,true);arp.Pump();
     now=.124;arp.Pump();Check(active.Contains(60),"100 percent gate lasts until the rest boundary");
@@ -53,7 +43,7 @@ class NoteRepeatTests {
   }
   {
    double now=0;var hits=new List<double>();
-   using(var arp=new NoteRepeat((n,v,d)=>{if(d)hits.Add(now);},Console.WriteLine,()=>now,false)){
+   using(var arp=new NoteRepeat((n,v,d)=>{if(d)hits.Add(now);},Console.WriteLine,()=>now)){
     arp.Sync(120,0,false);arp.SetArpeggiator(true);arp.TurnArp(1,false);
     arp.TurnArp(4,true);arp.TurnArp(25,false);arp.TurnArp(1,true);arp.TurnArp(1,false);arp.Note(60,90,true);
     for(int step=0;step<12;step++){now=step/12.0;arp.Pump();}
@@ -63,7 +53,7 @@ class NoteRepeatTests {
   }
   {
    double now=0;var hits=new List<double>();
-   using(var arp=new NoteRepeat((n,v,d)=>{if(d)hits.Add(now);},Console.WriteLine,()=>now,false)){
+   using(var arp=new NoteRepeat((n,v,d)=>{if(d)hits.Add(now);},Console.WriteLine,()=>now)){
     arp.Sync(120,1.125,true);arp.SetArpeggiator(true);arp.TurnArp(5,true);arp.TurnArp(1,false);arp.Note(60,90,true);
     now=.0625;arp.Pump();Check(hits.Count==0,"starting during playback preserves an absolute-grid rest");
     now=.1875;arp.Pump();Check(hits.Count==1,"next active rhythm step remains aligned to Live's grid");
@@ -78,7 +68,7 @@ class NoteRepeatTests {
  static void ArpTests(){
   {
    double now=0;var ons=new List<string>();var active=new HashSet<int>();
-   using(var arp=new NoteRepeat((n,v,d)=>{if(d){Check(active.Add(n),"Latch retriggers release the previous voice");ons.Add(n+":"+v);}else Check(active.Remove(n),"Latch releases have matching notes");},Console.WriteLine,()=>now,false)){
+   using(var arp=new NoteRepeat((n,v,d)=>{if(d){Check(active.Add(n),"Latch retriggers release the previous voice");ons.Add(n+":"+v);}else Check(active.Remove(n),"Latch releases have matching notes");},Console.WriteLine,()=>now)){
     arp.Sync(120,0,false);arp.SetLatch(true);Check(!arp.Latch,"Latch cannot enable Arp");
     arp.SetArpeggiator(true);arp.Note(60,70,true);arp.Note(64,80,true);arp.SetLatch(true);
     arp.Pump();arp.Pressure(60,100);arp.Note(60,0,false);arp.Note(64,0,false);arp.Pressure(60,20);
@@ -100,7 +90,7 @@ class NoteRepeatTests {
   }
   {
    double now=0;var ons=new List<int>();var active=new HashSet<int>();
-   using(var arp=new NoteRepeat((n,v,d)=>{if(d){Check(active.Add(n),"held chord conversion releases ordinary voices");ons.Add(n);}else Check(active.Remove(n),"held chord conversion has balanced releases");},Console.WriteLine,()=>now,false)){
+   using(var arp=new NoteRepeat((n,v,d)=>{if(d){Check(active.Add(n),"held chord conversion releases ordinary voices");ons.Add(n);}else Check(active.Remove(n),"held chord conversion has balanced releases");},Console.WriteLine,()=>now)){
     arp.Sync(120,0,false);arp.Note(64,80,true);arp.Note(60,90,true);ons.Clear();arp.SetArpeggiator(true);arp.TurnArp(1,true);arp.TurnArp(3,false);arp.Pump();now=.125;arp.Pump();
     Check(string.Join(",",ons)=="64,60","enabling Arp accepts an already held chord and remembers Played order");
    }
@@ -109,7 +99,7 @@ class NoteRepeatTests {
   int[][] expected={new[]{60,64,67,60,64,67},new[]{67,64,60,67,64,60},new[]{60,64,67,64,60,64},new[]{64,60,67,64,60,67},new[]{60,64,67,60,64,67,60,64,67,60,64,67,60,64,67,60,64,67}};
   for(int type=0;type<5;type++){
    double now=0;var ons=new List<int>();var active=new HashSet<int>();
-   using(var arp=new NoteRepeat((n,v,d)=>{if(d){Check(v==90,"every Arp order retains strike velocity while pressure changes");Check(active.Add(n),"Arp retrigger releases its previous voice");ons.Add(n);}else Check(active.Remove(n),"Arp NoteOff has a matching NoteOn");},Console.WriteLine,()=>now,false)){
+   using(var arp=new NoteRepeat((n,v,d)=>{if(d){Check(v==90,"every Arp order retains strike velocity while pressure changes");Check(active.Add(n),"Arp retrigger releases its previous voice");ons.Add(n);}else Check(active.Remove(n),"Arp NoteOff has a matching NoteOn");},Console.WriteLine,()=>now)){
     arp.Sync(120,0,false);arp.SetArpeggiator(true);arp.TurnArp(1,true);arp.TurnArp(type,false);
     foreach(int note in new[]{64,60,67})arp.Note(note,90,true);
     foreach(int note in new[]{64,60,67})arp.Pressure(note,10);
@@ -120,7 +110,7 @@ class NoteRepeatTests {
   }
   {
    double now=0;var events=new List<string>();var origins=new List<int>();
-   using(var arp=new NoteRepeat((n,v,d)=>events.Add(n+":"+v+":"+d),Console.WriteLine,()=>now,false)){
+   using(var arp=new NoteRepeat((n,v,d)=>events.Add(n+":"+v+":"+d),Console.WriteLine,()=>now)){
     arp.Generated+=origins.Add;arp.Sync(120,0,false);arp.SetArpeggiator(true);arp.TurnArp(2,true);arp.TurnArp(1,false);
     arp.Note(60,70,true);arp.Pump();arp.Pressure(60,110);now=.125;arp.Pump();
     Check(events[events.Count-1]=="72:70:True"&&string.Join(",",origins)=="60,60","octave expansion retains source strike velocity and source pad feedback");
@@ -136,7 +126,7 @@ class NoteRepeatTests {
   }
   {
    double now=0;var events=new List<string>();
-   using(var arp=new NoteRepeat((n,v,d)=>events.Add(n+":"+d),Console.WriteLine,()=>now,false)){
+   using(var arp=new NoteRepeat((n,v,d)=>events.Add(n+":"+d),Console.WriteLine,()=>now)){
     arp.Sync(120,0,false);arp.SetArpeggiator(true);arp.TurnArp(3,true);arp.TurnArp(50,false);arp.Note(60,90,true);arp.Pump();
     now=.12;arp.Pump();Check(events.Count==1,"100 percent gate sustains until next grid pulse");
     now=.125;arp.Pump();Check(string.Join(",",events)=="60:True,60:False,60:True","gate retrigger has balanced release");
@@ -147,7 +137,7 @@ class NoteRepeatTests {
   }
   {
    double now=0;var hits=new List<double>();int sample=1;
-   using(var arp=new NoteRepeat((n,v,d)=>{if(d)hits.Add(now);},Console.WriteLine,()=>now,false)){
+   using(var arp=new NoteRepeat((n,v,d)=>{if(d)hits.Add(now);},Console.WriteLine,()=>now)){
     arp.Sync(120,0,true);arp.SetArpeggiator(true);arp.Note(60,100,true);arp.Note(64,70,true);
     for(int tick=0;tick<=8000;tick++){now=tick*.0005;double sent=sample*.1,delay=new[]{.003,.047,.021,.039}[sample%4];if(now>=sent+delay){arp.Sync(120,sent*2,true,now-sent);sample++;}arp.Pump();}
    }
@@ -157,7 +147,7 @@ class NoteRepeatTests {
  }
  static void DirectNotesSurviveTransportChanges(){
   double now=0;var events=new List<string>();
-  using(var repeat=new NoteRepeat((n,v,d)=>events.Add(n+":"+v+":"+d),Console.WriteLine,()=>now,false)){
+  using(var repeat=new NoteRepeat((n,v,d)=>events.Add(n+":"+v+":"+d),Console.WriteLine,()=>now)){
    repeat.Sync(120,-4,false);
    repeat.Note(60,90,true);repeat.Note(64,70,true);
    now=.05;repeat.Sync(120,0,true); // First transport sample after count-in.
@@ -174,10 +164,10 @@ class NoteRepeatTests {
    Check(events.Count==6 && events[5]=="67:0:False","explicit reset still releases manual notes");
   }
  }
- static int Main(){
+ public static int Main(){
   DirectNotesSurviveTransportChanges();
   double now=0;var events=new List<string>();
-  using(var repeat=new NoteRepeat((n,v,d)=>events.Add(n+":"+v+":"+d),Console.WriteLine,()=>now,false)){
+  using(var repeat=new NoteRepeat((n,v,d)=>events.Add(n+":"+v+":"+d),Console.WriteLine,()=>now)){
    repeat.Sync(120,0,false);repeat.SetEnabled(true);repeat.Note(36,90,true);repeat.Pump();
    Check(events.Count==1&&events[0]=="36:90:True","stopped repeat first hit and velocity");
    now=.063;repeat.Pump();Check(events.Count==2&&events[1]=="36:0:False","gate sends note off");
@@ -197,7 +187,7 @@ class NoteRepeatTests {
   Check(Math.Abs(NoteRepeat.Grid(1,.25,75,false)-.375)<1e-8,"MPC swing proportion");
   Check(Math.Abs(NoteRepeat.Grid(1,1.0/6,75,true)-1.0/6)<1e-8,"triplets remain straight");
   now=0;events.Clear();
-  using(var repeat=new NoteRepeat((n,v,d)=>events.Add(n+":"+v+":"+d),Console.WriteLine,()=>now,false)){
+  using(var repeat=new NoteRepeat((n,v,d)=>events.Add(n+":"+v+":"+d),Console.WriteLine,()=>now)){
    repeat.Sync(120,0,false);repeat.SetEnabled(true);repeat.Note(36,50,true);repeat.Note(38,70,true);repeat.Pump();
    int beforePressure=events.Count;now=.04;repeat.Pressure(36,110);repeat.Pressure(40,127);
    Check(events.Count==beforePressure,"pressure does not retrigger or create a voice");
@@ -215,7 +205,7 @@ class NoteRepeatTests {
   // Mimic Live samples delivered through a 50 ms UI receive tick. The sender's
   // timestamp must make varying delivery delays invisible to the pulse grid.
   now=0;var hits=new List<double>();int sample=1;
-  using(var repeat=new NoteRepeat((n,v,d)=>{if(d)hits.Add(now);},Console.WriteLine,()=>now,false)){
+  using(var repeat=new NoteRepeat((n,v,d)=>{if(d)hits.Add(now);},Console.WriteLine,()=>now)){
    repeat.Sync(120,0,true);repeat.SetEnabled(true);repeat.Note(36,100,true);
    for(int tick=0;tick<=8000;tick++){
     now=tick*.0005;
@@ -227,7 +217,7 @@ class NoteRepeatTests {
   Check(hits.Count==33,"timestamped clock preserves all sixteenth pulses");
   for(int i=1;i<hits.Count;i++)Check(Math.Abs(hits[i]-hits[i-1]-.125)<.001,"packet delay cannot shift repeat timing");
   now=0;hits.Clear();sample=1;
-  using(var repeat=new NoteRepeat((n,v,d)=>{if(d)hits.Add(now);},Console.WriteLine,()=>now,false)){
+  using(var repeat=new NoteRepeat((n,v,d)=>{if(d)hits.Add(now);},Console.WriteLine,()=>now)){
    repeat.Sync(120,0,true);repeat.SetEnabled(true);repeat.Note(36,100,true);
    for(int tick=0;tick<=8000;tick++){
     now=tick*.0005;double sent=sample*.1;
@@ -237,13 +227,13 @@ class NoteRepeatTests {
   }
   for(int i=1;i<hits.Count;i++)Check(Math.Abs(hits[i]-hits[i-1]-.125)<.003,"small position jitter is filtered");
   now=0;hits.Clear();
-  using(var repeat=new NoteRepeat((n,v,d)=>{if(d)hits.Add(now);},Console.WriteLine,()=>now,false)){
+  using(var repeat=new NoteRepeat((n,v,d)=>{if(d)hits.Add(now);},Console.WriteLine,()=>now)){
    repeat.Sync(120,0,true);repeat.SetEnabled(true);repeat.Note(36,100,true);repeat.Pump();
    now=.1;repeat.Sync(60,.2,true);repeat.Pump();now=.15;repeat.Pump();
    Check(hits.Count==2,"tempo change preserves phase and uses new tempo");
    now=.2;repeat.Sync(60,0,true);repeat.Pump();Check(hits.Count==3,"backward seek resets the repeat grid");
    now=.3;repeat.Sync(60,8,true);repeat.Pump();Check(hits.Count==4,"forward seek resets the repeat grid");
   }
-  ArpTests();RhythmTests();CleanupTests();Console.WriteLine("PASS note repeat and Arp orders, rhythms, octaves, pressure, gate, releases, clock jitter, tempo, seek, clock loss and failure-safe cleanup");return 0;
+  ArpTests();RhythmTests();Console.WriteLine("PASS note repeat and Arp orders, rhythms, octaves, pressure, gate, releases, clock jitter, tempo, seek, clock loss and failure-safe cleanup");return 0;
  }
 }

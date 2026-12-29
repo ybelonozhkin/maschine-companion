@@ -1,60 +1,55 @@
-# Contributing
+# Contributing to Deluxe Mikro Manager
 
-Report bugs with the companion version, Windows and Live versions, and steps to reproduce. For controller problems, include the controller mode and whether another application was using it. Review logs for local paths before sharing them.
+Bug reports, fixes, translations and hardware test results are welcome. A clear way to reproduce a problem is often the most useful contribution.
 
-Changes and tests should describe the behavior they add or fix. Keep controller controls aligned with their printed labels, and document combinations in the Live guide. Contributions are accepted under the project's MIT license; include notices for any third-party material you add.
+## Report a bug
 
-## Build and test
+Include the Manager version, operating system, controller and host app version if relevant. Describe the starting mode, the buttons you pressed, what you expected and what happened. For example, “In Keyboard, I held Shift and pressed the encoder. The display changed to C, but the next pad still played D.”
 
-Repository layout: `src/` contains the companion, `ableton/` the Live script, `scripts/` the build and packaging commands, and `tests/` the automated checks. `diagnostics/` contains troubleshooting tools. Runtime output goes to ignored `bin/`, `dist/` and `logs/` directories.
+Share only the relevant log lines. Remove personal paths, device serial numbers and details of your music projects. Report security issues privately to acceleratordeluxe@gmail.com.
 
-`src/basic/` contains the local MIDI controller, clock, pattern engine, MIDI-file export and per-serial settings. `src/ableton/AbletonIntegration.Basic.cs` coordinates ownership and transitions between Basic and the Live integration.
+## Send a change
 
-Live integration code is split between `src/AbletonIntegration.cs` (lifecycle and input coordination) and `src/ableton/` (state reception, panel output, protocol parsers, screen rendering and browser interaction). The State and Panel files are parts of the same class and share its state. In the Live script, `surface.py` coordinates modes, `controls.py` registers MIDI commands and `feedback.py` publishes state. When adding a Python module, update the installer and distribution allowlists; C# application and integration-test builds share `scripts/Get-CompanionSources.ps1`.
+1. For a new feature or a change to the pad layout, open an issue first. Small fixes can go straight to a pull request.
+2. Start a branch from `main`. Keep each pull request focused on one change.
+3. Add a regression test when practical. For changes musicians will notice, add a short entry under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
+4. Describe how you tested the change. List any hardware or host checks that still need a volunteer.
 
-Clone the repository or extract a release's **Source code** archive into a writable folder. Use the release tag when building a published version; the development branch may contain newer changes. Open Windows PowerShell in the source folder.
+## Find the right place
 
-The launcher build uses the x64 .NET Framework 4.x compiler included with Windows. The full Live build also needs Visual Studio C++ Build Tools with **Desktop development with C++**, Windows SDK **10.0.26100.0**, and internet access to download the pinned MIDI SDK. Install Python **3.11** to run the Live script tests. A controller and Live are not needed for these build-time tests.
+- [Engine](src/Engine/) handles playing, timing and sequencing across platforms.
+- [Live](src/Live/) and the [Remote Script](integrations/ableton/) connect the controller to Live.
+- [Windows](apps/Windows/), [Settings](apps/Windows.Settings/) and [Android](apps/Android/) handle platform-specific behavior.
+- For translations, follow the [localization guide](src/Localization/README.md). Keep printed button names and MIDI port names as they appear on the device and in the host.
 
-On Windows x64, build the launcher and run its logic, HID decoder and Note Repeat tests:
+See the [architecture guide](docs/development/ARCHITECTURE.md) for how the pieces fit together.
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Build-Companion.ps1
+## Run checks
+
+For shared code on Windows, macOS or Linux, install Python 3.9+ and the .NET SDK selected by [global.json](global.json). Run from the repository root with `python3` or `python` on Windows.
+
+```sh
+python3 scripts/check_portable.py
 ```
 
-For the full Live build:
+This checks shared code, translations and Live integration without a controller. For just the Python Remote Script tests, run the following command.
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Build-Ableton.ps1
-python -m unittest discover -s tests -p "test_ableton_*.py"
+```sh
+python3 -m unittest discover -s tests -p "test_ableton_*.py"
 ```
 
-To prepare a distribution from a Git clone:
+For the Windows build, add Visual Studio C++ Build Tools, the .NET Framework 4.8 targeting pack and Windows SDK 10.0.26100.0. Run the following in PowerShell.
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Prepare-Distribution.ps1
-powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-Distribution.ps1
+.\scripts\Build.ps1 -Package
 ```
 
-The executable is written to `bin\MaschineCompanion.exe`. `scripts/Prepare-Distribution.ps1` stages the complete build in `dist`; add `-Archive` to produce the portable ZIP. Source archives have no Git metadata, so clone the repository to run the distribution step, which records the source commit. You can build and run the app from either source format.
+For the GitHub installer, use Inno Setup 7 and run `.\scripts\Build.ps1 -Installer`. See [Windows packaging](docs/development/WINDOWS-PACKAGING.md).
 
-The MIDI SDK download is pinned by version and SHA-256 in `scripts/Build-Ableton.ps1`. Exit the companion before rebuilding that copy. Use a fresh checkout for each distribution build; staging refuses to overwrite an existing distribution folder.
+For Android, follow the [Android build guide](apps/Android/README.md).
 
-On a PC with Windows MIDI Services installed, exit the companion and run `powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-Midi.ps1` to check MIDI delivery and note releases. This test creates and removes a temporary MIDI pair.
+## Licensing
 
-API references: [Microsoft MIDI SDK](https://github.com/microsoft/MIDI/releases/tag/inbox-preview-11) and [Live Clip API](https://docs.cycling74.com/apiref/lom/clip/). See also [Live's keyboard shortcuts](https://www.ableton.com/en/live-manual/12/live-keyboard-shortcuts/) and [remote script installation](https://help.ableton.com/hc/en-us/articles/209072009-Installing-third-party-remote-scripts).
+You keep the copyright to your work. By submitting a pull request, you agree to license your original contributions under the project's [MIT license](LICENSE).
 
-## GitHub builds
-
-Pushes, pull requests and manual workflow runs build on Windows 2025 x64. One job checks the launcher without the MIDI bridge; another tests the Live script, builds the MIDI bridge and companion, and verifies the distribution's file list, hashes, default config and script installer. A successful run uploads the `windows-x64` artifact for 30 days.
-
-Hosted runners do not test a physical Mikro, Live, MIDI Services loopback operation, or sleep recovery. Test those on a supported Windows installation before publishing a release.
-
-## Release
-
-1. Review the version's entry in `CHANGELOG.md`, including beta labels and compatibility limits. Its version must match `src/AssemblyInfo.cs`.
-2. Build and test from a clean commit. Check launch/exit, Live connection, pads, transport and USB reconnection on hardware.
-3. Push a tag matching the application version, such as `v0.5.0`. Both build jobs must pass. The workflow attaches the portable build and its SHA-256 checksum to a **draft** GitHub Release, using the matching version's changelog entry as its description.
-4. Download and test that build. Review the draft before publishing it manually. Date the changelog entry when the release is published.
-
-`scripts/Prepare-Distribution.ps1 -Archive` creates the same ZIP locally. The package uses an explicit file list and copies the example config. Local `companion.ini`, logs, diagnostic binaries and research directories are excluded. `BUILD-INFO.json` records the source commit and whether its working tree had changes. Checksums identify the files; they do not sign the Windows executables.
+For third-party code or assets, include the source, license and required notices. For controller behavior, describe the documentation or test that informed the change. Use small synthetic examples for test data.

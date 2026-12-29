@@ -6,7 +6,7 @@ import types
 import unittest
 from unittest.mock import Mock, patch
 
-path = pathlib.Path(__file__).parents[1] / "ableton/MikroCompanion/editing.py"
+path = pathlib.Path(__file__).parents[1] / "integrations/ableton/Deluxe_Mikro_Manager/editing.py"
 spec = importlib.util.spec_from_file_location("editing_test", path)
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
@@ -50,6 +50,28 @@ class EditTests(unittest.TestCase):
         self.api = patch.dict(sys.modules, {"Live": types.SimpleNamespace(Clip=types.SimpleNamespace(GridQuantization=enum))})
         self.api.start()
         self.addCleanup(self.api.stop)
+
+    def test_shortcuts_ready_before_shift_and_no_read_for_modifier(self):
+        self.clip.get_selected_notes_extended = Mock(wraps=self.clip.get_selected_notes_extended)
+        before = self.editor.availability(1)
+        self.assertTrue(before & (1 << 4))
+        self.editor.modifier(127)
+        self.assertEqual(self.editor.availability(1.01), before)
+        self.clip.get_selected_notes_extended.assert_called_once_with()
+
+    def test_warm_mask_matches_actual_edit_operations(self):
+        import random
+        rng = random.Random(173)
+        for _ in range(80):
+            self.clip.notes = [note(i, rng.randrange(128), rng.uniform(-0.5, 16)) for i in range(rng.randrange(1, 40))]
+            self.clip.view.grid_quantization = rng.choice([16, 8, 4, -1])
+            self.clip.view.grid_is_triplet = rng.choice([False, True])
+            self.editor._next_check = 0
+            mask = self.editor.availability(1)
+            step = module.grid_step(self.clip)
+            for command in module.SUPPORTED[2:]:
+                expected = any(module.different(n, key, value) for n, key, value in module.changes(self.clip.notes, command, step))
+                self.assertEqual(bool(mask & (1 << (command-1))), expected, command)
 
     def test_selected_only_and_attributes_survive_single_undo_step(self):
         self.clip.selected = [2]

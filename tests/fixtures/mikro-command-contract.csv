@@ -1,0 +1,34 @@
+bit,modifier,command,button
+2,none,Browse,Browse
+30,none,Step,Step
+32,none,Pattern,Pattern
+31,none,Scene,Scene
+35,none,Duplicate,Duplicate
+6,none,Plugin,Plug-in
+5,none,Tempo,Tempo
+3,none,Volume,Volume
+18,none,Restart,Restart
+18,shift,Loop,Shift Restart
+19,none,Erase,Erase
+1,none,Favorites,Favorites
+10,none,Pitch,Pitch
+11,none,Mod,Mod
+13,none,CaptureMidi,Notes
+33,none,Events,Events
+27,none,PadMode,Pad Mode
+28,none,KeyboardMode,Keyboard
+29,none,ChordsMode,Chords
+39,none,ScaleToggle,Encoder press
+26,none,FixedVelocity,Fixed Vel
+26,shift,SixteenVelocity,Shift Fixed Vel
+37,none,Solo,Solo
+38,none,Mute,Mute
+21,none,Follow,Follow
+20,none,TapTempo,Tap
+20,shift,Metronome,Shift Tap
+22,none,Play,Play
+24,none,Stop,Stop
+23,none,Record,Rec
+31,shift,ViewToggle,Shift Scene
+34,shift,Navigate,Shift Variation
+34,none,ExitNavigation,Variation

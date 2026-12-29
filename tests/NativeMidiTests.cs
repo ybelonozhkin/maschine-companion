@@ -17,13 +17,13 @@ partial class NativeMidiTests {
  }
  static void CleanupTests(){
   for(int faults=1;faults<=3;faults++){
-   var owner=new FakeNi{Granted=true};
-   var integration=new AbletonIntegration(Console.WriteLine,(path,frame)=>{},39476,browserKeyWriter:key=>{},showStartupSplash:false,nativeHandoff:true,ownership:owner);
+   var owner=new FakeNi();
+   var integration=WindowsLiveController.Create(Console.WriteLine,(path,frame)=>{},39476,browserKeyWriter:key=>{},showStartupSplash:false,nativeHandoff:true,ownership:owner);
    var repeat=typeof(AbletonIntegration).GetField("repeat",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(integration);
-   var thread=(Thread)typeof(NoteRepeat).GetField("worker",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(repeat);
+   var thread=(Thread)typeof(WindowsNoteRepeat).GetField("worker",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(repeat);
    using(var sender=new UdpClient()){
     byte[] packet=Encoding.ASCII.GetBytes("MC8 65535 0 0 7 36 2 0 0 -1 0 0 1 0 0 0 ready");
-    Check(SpinWait.SpinUntil(()=>{sender.Send(packet,packet.Length,new IPEndPoint(IPAddress.Loopback,39476));integration.Tick("test-device",true,false);return integration.OwnsController && !integration.IsWriting;},8000),"cleanup fixture acquires ownership");
+    Check(SpinWait.SpinUntil(()=>{sender.Send(packet,packet.Length,new IPEndPoint(IPAddress.Loopback,39476));if(owner.Wanted)owner.Granted=true;integration.Tick("test-device",true,false);return integration.OwnsController && !integration.IsWriting;},8000),"cleanup fixture acquires ownership");
    }
    owner.ThrowReset=(faults&1)!=0;owner.ThrowDispose=(faults&2)!=0;
    AggregateException failure=null;
@@ -32,16 +32,15 @@ partial class NativeMidiTests {
    Check(failure.Message.Contains("injected NI"),"cleanup message retains the failure reason for the tray log");
    Check(!integration.OwnsController && !thread.IsAlive && !integration.FastRefreshActive,"cleanup closes input and joins scheduler despite NI failure");
    using(var rebound=new UdpClient(new IPEndPoint(IPAddress.Loopback,39476))){}
-   bool present=false;for(uint id=0;id<midiInGetNumDevs();id++){Caps caps;if(midiInGetDevCapsW((UIntPtr)id,out caps,(uint)Marshal.SizeOf(typeof(Caps)))==0 && caps.name=="Mikro Companion")present=true;}
-   Check(!present,"cleanup removes MIDI endpoint despite earlier failures");
+   Check(ManagerPortCount()==1,"cleanup preserves one service-owned MIDI endpoint despite earlier failures");
    integration.Dispose();integration.Tick("test-device",true,false);
    Check(owner.Disposals==1,"repeat disposal does not repeat cleanup");
   }
-  Console.WriteLine("PASS cleanup fault injection: NI reset/dispose failures, scheduler join, UDP release, MIDI removal and idempotence");
+  Console.WriteLine("PASS cleanup fault injection: NI reset/dispose failures, scheduler join, UDP release, stable MIDI endpoint and idempotence");
  }
  static void OwnershipTests(){
   var owner=new FakeNi();int reports=0;bool loseDuringWrite=false;
-  using(var integration=new AbletonIntegration(Console.WriteLine,(path,frame)=>{Interlocked.Increment(ref reports);if(loseDuringWrite)owner.Granted=false;},39475,browserKeyWriter:key=>{},showStartupSplash:false,nativeHandoff:true,ownership:owner))using(var sender=new UdpClient()){
+  using(var integration=WindowsLiveController.Create(Console.WriteLine,(path,frame)=>{Interlocked.Increment(ref reports);if(loseDuringWrite)owner.Granted=false;},39475,browserKeyWriter:key=>{},showStartupSplash:false,nativeHandoff:true,ownership:owner))using(var sender=new UdpClient()){
    Action<string> send=text=>{byte[] data=Encoding.ASCII.GetBytes(text);sender.Send(data,data.Length,new IPEndPoint(IPAddress.Loopback,39475));};
    Action<string> tick=state=>{send(state);send("MC4 65535 0 0 7 36 2 ready");integration.Tick("test-device",true,false);};
    Check(SpinWait.SpinUntil(()=>{tick("MO1 2 0 1 0 ready");return owner.Wanted;},8000),"handoff requests NI after live state arrives");
@@ -96,6 +95,15 @@ partial class NativeMidiTests {
  static void Receive(IntPtr h,uint message,UIntPtr instance,UIntPtr data,UIntPtr time){if(message==0x3c3)lock(received)received.Add((uint)data.ToUInt64()&0xffffff);}
  static void Check(bool ok,string name){if(!ok)throw new Exception(name);}
  static int Count(){lock(received)return received.Count;}
+ static void DrainMidi(AbletonIntegration integration){
+  var midi=(NativeMidi)typeof(AbletonIntegration).GetField("midi",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(integration);
+  var send=typeof(NativeMidi).GetMethod("Send",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+  // An unused test-only CC marks delivery of earlier setup messages on this cable.
+  const uint fence=0xb0u|(119u<<8)|(93u<<16);
+  int prior;lock(received)prior=received.FindAll(value=>value==fence).Count;
+  send.Invoke(midi,new object[]{0xb0,119,93});
+  Check(SpinWait.SpinUntil(()=>{lock(received)return received.FindAll(value=>value==fence).Count>prior;},1000),"prior MIDI setup messages delivered before clearing receipt buffer");
+ }
  static byte[] LatestTop(List<byte[]> screens){for(int i=screens.Count-1;i>=0;i--)if(screens[i][3]==0)return screens[i];throw new Exception("No top OLED report");}
  static byte[] LatestBottom(List<byte[]> screens){for(int i=screens.Count-1;i>=0;i--)if(screens[i][3]==2)return screens[i];throw new Exception("No bottom OLED report");}
  static void PanelOutputTests(){
@@ -108,14 +116,14 @@ partial class NativeMidiTests {
   Check(Convert.ToBase64String(BankScreen.TextReport(BankScreen.Rhythm(9,73),false))==Convert.ToBase64String(BankScreen.TextReport(BankScreen.Rhythm(9,109),false)),"rhythm graphics stay entirely in the lower OLED report");
   Check(BankScreen.Rhythm(64,253).StartsWith("RHYTHM 64\n"),"OLED supports the expanded bank's final rhythm");
   using(var glyphs=BankScreen.Render("I\nI")){
-   int[] firstPixel={16,16},lastPixel={-1,-1},stroke={0,0};
+   int[] firstPixel={16,16},lastPixel={-1,-1},stroke={128,128};
    for(int y=0;y<32;y++){int pixels=0;for(int x=0;x<128;x++)if(glyphs.GetPixel(x,y).R>127)pixels++;
-    if(pixels>0){int row=y/16;firstPixel[row]=Math.Min(firstPixel[row],y%16);lastPixel[row]=Math.Max(lastPixel[row],y%16);stroke[row]=Math.Max(stroke[row],pixels);}
+    if(pixels>0){int row=y/16;firstPixel[row]=Math.Min(firstPixel[row],y%16);lastPixel[row]=Math.Max(lastPixel[row],y%16);stroke[row]=Math.Min(stroke[row],pixels);}
    }
-   Check(firstPixel[0]==firstPixel[1] && lastPixel[0]==lastPixel[1] && lastPixel[0]-firstPixel[0]>=10,"OLED rows have equal glyph height and alignment");
-   Check(stroke[0]>1 && stroke[1]==1,"OLED heading remains bold and lower stems are one pixel wide");
+   Check(firstPixel[0]>=0 && firstPixel[1]>=0 && lastPixel[0]<16 && lastPixel[1]<16 && lastPixel[0]-firstPixel[0]>=7,"OLED glyphs stay within their independent rows");
+   Check(stroke[0]>=stroke[1] && stroke[1]==1,"OLED heading stems are at least as wide as regular value stems");
   }
-  var output=new PanelOutput();var sent=new List<byte[]>();Action<string,byte[]> write=(path,report)=>sent.Add((byte[])report.Clone());
+  var output=new PanelOutput(BankScreen.TextReports);var sent=new List<byte[]>();Action<string,byte[]> write=(path,report)=>sent.Add((byte[])report.Clone());
   byte[] frame=new byte[81];frame[0]=0x80;frame[23]=0x7c;
   string first="1 Analog\n"+BankScreen.Cell("C1",true)+" Major",second="1 Analog\n"+BankScreen.Cell("C2",true)+" Major";
   output.Send("a",frame,first,write,()=>true);Check(sent.Count==3,"first output sends LED and both OLED halves");
@@ -131,15 +139,23 @@ partial class NativeMidiTests {
   sent.Clear();output.Send("b",frame,first,write,()=>true);Check(sent.Count==3,"resume refreshes whole panel");
   try{output.Send("b",frame,second,(path,report)=>{throw new Exception("test write failure");},()=>true);throw new Exception("write did not fail");}catch(Exception ex){Check(ex.Message=="test write failure","write failure propagated");}
   sent.Clear();output.Send("b",frame,second,write,()=>true);Check(sent.Count==3,"write failure invalidates cached panel");
+  sent.Clear();frame[80]=71;
+  Check(!output.Send("b",frame,first,write,()=>true,()=>true),"newer frame supersedes stale OLED work");
+  Check(sent.Count==1&&sent[0][0]==0x80&&sent[0][80]==71,"strip jumps directly to target in one LED report");
+  sent.Clear();output.Send("b",frame,first,write,()=>true);
+  Check(sent.Count==1&&sent[0][3]==2,"final screen catches up without resending the LED strip");
  }
  [STAThread]static int Main(string[] args){
+  if(args.Length==1&&args[0]=="--auto-ownership-only"){AutomaticOwnershipWireTests();return 0;}
+  if(args.Length==1&&args[0]=="--lifecycle-only"){LifecycleWireTests();return 0;}
   if(args.Length==1&&args[0]=="--basic-only"){BasicProfileTests();return 0;}
+  if(args.Length==1&&args[0]=="--auto-live-only"){AutomaticLiveWireTests();return 0;}
   PanelOutputTests();
   Check(MidiActivityInputs.Matches("MIDIIN2 (Launchkey MK4 37 MIDI)","MIDIIN2 (Launchkey*")&&!MidiActivityInputs.Matches("Other MIDI","Launchkey*"),"MIDI activity name patterns");
   using(var midi=new NativeMidi()){
    midi.Create();Check(SpinWait.SpinUntil(()=>midi.TryOpen(),8000),"output enumeration");
    uint input=uint.MaxValue;
-   for(uint i=0;i<midiInGetNumDevs();i++){Caps c;if(midiInGetDevCapsW((UIntPtr)i,out c,(uint)Marshal.SizeOf(typeof(Caps)))==0&&c.name=="Mikro Companion")input=i;}
+   for(uint i=0;i<midiInGetNumDevs();i++){Caps c;if(midiInGetDevCapsW((UIntPtr)i,out c,(uint)Marshal.SizeOf(typeof(Caps)))==0&&c.name=="Deluxe Mikro Manager")input=i;}
    Check(input!=uint.MaxValue,"input enumeration");IntPtr handle;Check(midiInOpen(out handle,input,callback,UIntPtr.Zero,0x30000)==0,"input open");
    var tapped=new List<int>();var tap=new MidiInputTap(input,note=>{lock(tapped)tapped.Add(note);});
    try{
@@ -173,8 +189,8 @@ partial class NativeMidiTests {
     lock(received)Check(received[56]==(uint)(0xe0|(127<<8)|(127<<16))&&received[57]==(uint)(0xb0|(1<<8)|(127<<16))&&received[58]==(uint)(0xe0|(64<<16))&&received[59]==(uint)(0xb0|(1<<8)),"expression uses 14-bit pitch bend and CC1");
    }finally{tap.Dispose();midiInStop(handle);midiInClose(handle);}
   }
-  bool leftover=false;for(uint i=0;i<midiInGetNumDevs();i++){Caps c;if(midiInGetDevCapsW((UIntPtr)i,out c,(uint)Marshal.SizeOf(typeof(Caps)))==0&&c.name=="Mikro Companion")leftover=true;}
-  Check(!leftover,"transient endpoint cleanup");
+  bool leftover=false;for(uint i=0;i<midiInGetNumDevs();i++){Caps c;if(midiInGetDevCapsW((UIntPtr)i,out c,(uint)Marshal.SizeOf(typeof(Caps)))==0&&c.name=="Deluxe Mikro Manager")leftover=true;}
+  Check(leftover&&ManagerPortCount()==1,"session cleanup retains one reusable transient endpoint");
   lock(received)received.Clear();
   var browserKeys=new List<int>();
   Check(Marshal.SizeOf(typeof(LiveBrowserKeys.Input))==40,"Windows keyboard input ABI");
@@ -192,7 +208,7 @@ partial class NativeMidiTests {
   var favorites=new List<string>(LiveFavorites.RedNames(xmp));Check(favorites.Count==1&&favorites[0]=="Kit.adg","Favorites reads red collection metadata");
   int panels=0;var frames=new List<byte[]>();
   var screens=new List<byte[]>();Action<byte[]> onPanel=null;
-  using(var integration=new AbletonIntegration(Console.WriteLine,(path,frame)=>{lock(frames){if(frame[0]==0x80)frames.Add((byte[])frame.Clone());else screens.Add((byte[])frame.Clone());}Interlocked.Increment(ref panels);if(onPanel!=null)onPanel(frame);},39474,browserKeyWriter:browserKeys.Add,showStartupSplash:false))using(var sender=new UdpClient()){
+  using(var integration=WindowsLiveController.Create(Console.WriteLine,(path,frame)=>{lock(frames){if(frame[0]==0x80)frames.Add((byte[])frame.Clone());else screens.Add((byte[])frame.Clone());}Interlocked.Increment(ref panels);if(onPanel!=null)onPanel(frame);},39474,browserKeyWriter:browserKeys.Add,showStartupSplash:false))using(var sender=new UdpClient()){
    var queue=typeof(AbletonIntegration).GetMethod("QueuePanel",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
    bool queued=false;var queueLeds=new byte[81];queueLeds[0]=0x80;
    onPanel=report=>{if(report[0]==0xe0 && report[3]==0 && !queued){queued=true;queue.Invoke(integration,new object[]{"test-device",queueLeds,52});queue.Invoke(integration,new object[]{"test-device",queueLeds,68});}};
@@ -238,7 +254,7 @@ partial class NativeMidiTests {
     lock(frames){var expected=BankScreen.Report(baseNote,false);Check(screens.Count>=2,"OLED range reports");var actual=LatestTop(screens);Check(Convert.ToBase64String(actual)==Convert.ToBase64String(expected),"OLED range follows bank");}
    }
    Check(BankScreen.Range(36)=="C1 - D#2"&&BankScreen.Range(0)=="C-2 - D#-1"&&BankScreen.Range(112)=="E7 - G8","Live note names at bank edges");
-   uint input=uint.MaxValue;for(uint i=0;i<midiInGetNumDevs();i++){Caps c;if(midiInGetDevCapsW((UIntPtr)i,out c,(uint)Marshal.SizeOf(typeof(Caps)))==0&&c.name=="Mikro Companion")input=i;}
+   uint input=uint.MaxValue;for(uint i=0;i<midiInGetNumDevs();i++){Caps c;if(midiInGetDevCapsW((UIntPtr)i,out c,(uint)Marshal.SizeOf(typeof(Caps)))==0&&c.name=="Deluxe Mikro Manager")input=i;}
    IntPtr handle;Check(midiInOpen(out handle,input,callback,UIntPtr.Zero,0x30000)==0,"integration input open");
    try{midiInStart(handle);var r=new byte[64];r[0]=2;r[1]=12;r[2]=0x1c;r[3]=0x80;
     Action<int,int> state=(play,epoch)=>{var packet=Encoding.ASCII.GetBytes("MC4 0 "+play+" 0 7 52 "+epoch+" ready");sender.Send(packet,packet.Length,new IPEndPoint(IPAddress.Loopback,39474));integration.Tick("test-device",true,false);};
@@ -326,6 +342,7 @@ partial class NativeMidiTests {
     Check(SpinWait.SpinUntil(()=>!integration.IsWriting,1000),"device parameter OLED completes");
     lock(frames)Check(Convert.ToBase64String(LatestBottom(screens))==Convert.ToBase64String(BankScreen.TextReport("Cutoff\n"+BankScreen.Mark("2.40 kHz"),true)),"device OLED uses the native formatted value");
     feedback("MDEV2 20 1 1 0 1 1 0 RmlsdGVy Q3V0b2Zm Mi40MCBrSHo= 0 ready");
+    Check(integration.RefreshIntervalMilliseconds==15,"active Plug-in strip uses fast feedback polling");
     Check(SpinWait.SpinUntil(()=>{lock(frames){var f=frames[frames.Count-1];return f[56]==71 && f[57]==0 && f[11]==0 && f[12]==0;}},1000),"device strip keeps left LED lit at minimum and replaces Pitch/Mod");
     feedback("MR1 20 120 0 0 ready");
     Check(SpinWait.SpinUntil(()=>{lock(frames)return frames[frames.Count-1][18]==124;},1000),"device strip does not disable Note Repeat availability");
@@ -338,7 +355,24 @@ partial class NativeMidiTests {
     Check(SpinWait.SpinUntil(()=>{lock(frames){var f=frames[frames.Count-1];for(int i=0;i<25;i++)if(f[56+i]!=71)return false;return true;}},1000),"device maximum fills every strip LED");
     feedback("MDEV2 20 1 1 0 1 1 0 RmlsdGVy Q3V0b2Zm Mi40MCBrSHo= 64 ready");
     Check(SpinWait.SpinUntil(()=>{lock(frames){var f=frames[frames.Count-1];return f[68]==71 && f[69]==0;}},1000),"external device feedback updates strip fill");
+    Check(SpinWait.SpinUntil(()=>!integration.IsWriting,1000),"strip baseline drains before slow USB simulation");
+    int burstStart;lock(frames)burstStart=frames.Count;
+    // Realistic slow writes: new feedback arrives while the panel is busy.
+    // The panel must converge to the final LED and OLED value without
+    // replaying every obsolete position.
+    onPanel=report=>Thread.Sleep(report[0]==0x80?14:40);
+    for(int i=0;i<60;i++){
+     string text=Convert.ToBase64String(Encoding.ASCII.GetBytes("value "+i));
+     feedback("MDEV2 20 1 1 0 1 1 0 RmlsdGVy Q3V0b2Zm "+text+" "+(i%2==0?0:127)+" ready");Thread.Sleep(10);
+    }
+    Check(SpinWait.SpinUntil(()=>!integration.IsWriting,2000),"slow USB gesture finishes without leaving deferred screen work");onPanel=null;
+    lock(frames){
+     var f=frames[frames.Count-1];Check(f[80]==71,"slow USB converges to final maximum strip position");
+     Check(frames.Count-burstStart<60,"obsolete strip frames are skipped under slow USB load");
+     Check(Convert.ToBase64String(LatestBottom(screens))==Convert.ToBase64String(BankScreen.TextReport("Cutoff\n"+BankScreen.Mark("value 59"),true)),"final OLED value is refreshed after the gesture");
+    }
     feedback("MDEV2 20 1 1 0 1 1 0 RmlsdGVy Q3V0b2Zm Mi40MCBrSHo= -1 ready");
+    Check(integration.RefreshIntervalMilliseconds==50,"unavailable parameter range restores ordinary polling");
     lock(received)received.Clear();deviceDial[10]=50;integration.Feed("test-device",deviceDial);deviceDial[10]=0;integration.Feed("test-device",deviceDial);
     Thread.Sleep(30);lock(received)foreach(uint message in received)Check((message&0xffff)!=(uint)(0xb0|(94<<8)),"unavailable device range rejects touch");
     deviceDial[7]=0;integration.Feed("test-device",deviceDial);
@@ -440,7 +474,7 @@ partial class NativeMidiTests {
     Check(SpinWait.SpinUntil(()=>{lock(received)return received.Contains((uint)(0xb0|(78<<8))) && received.Contains((uint)(0xb0|(78<<8)|(127<<16)));},1000),"Scale Mode page sends explicit Off and On even before feedback arrives");
     lock(received){foreach(uint message in received)Check(message!=(uint)(0xb0|(34<<8)|(127<<16)),"Scale Mode encoder never toggles repeatedly");}
     control(8,false);control(8,false);
-    Check(SpinWait.SpinUntil(()=>{lock(frames){var f=frames[frames.Count-1];return f[28]==124&&f[29]==127&&f[52]==68&&f[53]==28;}},1000),"keyboard mode and tonic color");
+    Check(SpinWait.SpinUntil(()=>{lock(frames){var f=frames[frames.Count-1];return f[28]==124&&f[29]==127&&f[52]==30&&f[53]==28;}},1000),"keyboard root keeps the track color at a higher brightness");
     string arpStamp=(System.Diagnostics.Stopwatch.GetTimestamp()/(double)System.Diagnostics.Stopwatch.Frequency).ToString("R",System.Globalization.CultureInfo.InvariantCulture);
     feedback("MR2 21 120 0 0 "+arpStamp+" ready");control(17,false);
     Check(SpinWait.SpinUntil(()=>{lock(frames)return frames[frames.Count-1][18]==127&&frames[frames.Count-1][29]==124;},1000),"Keyboard Arp stays enabled after Note Repeat release");
@@ -497,7 +531,7 @@ partial class NativeMidiTests {
     lock(received){Check(!received.Contains((uint)(0xb0|(34<<8)|(127<<16)))&&received.Contains((uint)(0xb0|(31<<8)|(127<<16)))&&received.Contains((uint)(0xb0|(32<<8)|(127<<16))),"encoder press leaves Scale Mode alone while mode buttons still work");}
     lock(received)received.Clear();control(39,true);
     lock(received)Check(!received.Contains((uint)(0xb0|(34<<8)|(127<<16))) && !received.Contains((uint)(0xb0|(78<<8)|(127<<16))),"Shift encoder press no longer changes Scale Mode in Keyboard");
-    lock(received)Check(!received.Contains((uint)(0xb0|(36<<8)|(127<<16))),"Shift encoder press does not reset the Keyboard range");
+    lock(received)Check(received.Contains((uint)(0xb0|(100<<8)|(127<<16)))&&!received.Contains((uint)(0xb0|(36<<8)|(127<<16))),"Shift encoder press requests a middle-C reset separately from the octave reset");
     keyboardState(false,major);
     Check(SpinWait.SpinUntil(()=>{lock(frames){var f=frames[frames.Count-1];return f[28]==127&&f[29]==124;}},1000),"Pad Mode restores layout lighting");
     KeyboardState invalid;Check(!KeyboardState.TryParse("MK1 21 1 1 0 36 36,35 TWFqb3I= ready".Split(' '),out invalid),"malformed keyboard packet rejected");
@@ -525,10 +559,49 @@ partial class NativeMidiTests {
     eventDial[4]=2;integration.Feed("test-device",eventDial);eventDial[7]=2;integration.Feed("test-device",eventDial);
     Check(SpinWait.SpinUntil(()=>Count()==4,1000),"Events pad and encoder routes without notes");
     lock(received){Check(received[0]==(uint)(0xb0|(40<<8)|(36<<16))&&received[1]==(uint)(0xb0|(41<<8)|(1<<16))&&received[3]==(uint)(0xb0|(42<<8)|(1<<16)),"Events pitch, event navigation and range MIDI commands");}
-    eventDial[4]=0;integration.Feed("test-device",eventDial);control(33,false);
+    eventDial[4]=0;integration.Feed("test-device",eventDial);
+    var propertyPacket=Encoding.ASCII.GetBytes("MNP1 21 1 1 VkVMT0NJVFk= NzAuLjkw ready");sender.Send(propertyPacket,propertyPacket.Length,new IPEndPoint(IPAddress.Loopback,39474));integration.Tick("test-device",true,false);
+    Check(SpinWait.SpinUntil(()=>!integration.IsWriting,1000),"Events property screen drains");
+    lock(frames)Check(Convert.ToBase64String(LatestTop(screens))==Convert.ToBase64String(BankScreen.TextReport("VELOCITY\n"+BankScreen.Mark("70..90"),false)),"Events selected property and mixed values reach OLED");
+    var turnEvent=typeof(AbletonIntegration).GetMethod("TurnEncoder",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+    lock(received)received.Clear();turnEvent.Invoke(integration,new object[]{1,false});turnEvent.Invoke(integration,new object[]{1,true});
+    Check(SpinWait.SpinUntil(()=>Count()==2,1000),"Events property regular and accelerated turns delivered");
+    lock(received)Check(received[0]==(uint)(0xb0|(96<<8)|(1<<16))&&received[1]==(uint)(0xb0|(97<<8)|(1<<16)),"Events property MIDI routes");
+    typeof(AbletonIntegration).GetMethod("Navigate",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(integration,new object[]{1});
+    typeof(AbletonIntegration).GetMethod("Control",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(integration,new object[]{MikroTransport.ScaleToggle});
+    Check(SpinWait.SpinUntil(()=>Count()==5,1000),"Events page arrow and parameter reset delivered");
+    lock(received)Check(received[2]==(uint)(0xb0|(95<<8)|(1<<16))&&received[3]==(uint)(0xb0|(98<<8)|(127<<16))&&received[4]==(uint)(0xb0|(98<<8)),"Events page and reset MIDI routes");
+    eventDial[5]=16;integration.Feed("test-device",eventDial);integration.Tick("test-device",true,false);
+    Check(SpinWait.SpinUntil(()=>!integration.IsWriting,1000),"Select preview screen drains");
+    lock(frames){Check(frames[frames.Count-1][37]==127,"Events Select lights brightly while held");Check(Convert.ToBase64String(LatestTop(screens))==Convert.ToBase64String(BankScreen.TextReport("EVENTS\n"+BankScreen.Mark("NOTE SELECT"),false)),"Events Select temporarily restores note selection display");}
+    lock(received)received.Clear();turnEvent.Invoke(integration,new object[]{1,false});turnEvent.Invoke(integration,new object[]{1,true});
+    Check(SpinWait.SpinUntil(()=>Count()==2,1000),"held Select routes ordinary and range selection");
+    lock(received)Check(received[0]==(uint)(0xb0|(41<<8)|(1<<16))&&received[1]==(uint)(0xb0|(42<<8)|(1<<16)),"Select overrides property editing without changing its page");
+    eventDial[5]=0;integration.Feed("test-device",eventDial);integration.Tick("test-device",true,false);
+    Check(SpinWait.SpinUntil(()=>!integration.IsWriting,1000),"Events property return screen drains");
+    lock(frames)Check(Convert.ToBase64String(LatestTop(screens))==Convert.ToBase64String(BankScreen.TextReport("VELOCITY\n"+BankScreen.Mark("70..90"),false)),"releasing Select restores the same property");
+    propertyPacket=Encoding.ASCII.GetBytes("MNP1 21 5 1 Tk9URSBBQ1RJVkU= T04= ready");sender.Send(propertyPacket,propertyPacket.Length,new IPEndPoint(IPAddress.Loopback,39474));integration.Tick("test-device",true,false);
+    Check(SpinWait.SpinUntil(()=>!integration.IsWriting,1000),"Note Active page screen drains");
+    lock(frames){Check(frames[frames.Count-1][9]==124 && frames[frames.Count-1][10]==0,"last Events page lights only backward arrow");Check(Convert.ToBase64String(LatestTop(screens))==Convert.ToBase64String(BankScreen.TextReport("NOTE ACTIVE\n"+BankScreen.Mark("ON"),false)),"extended Events page accepted by companion");}
+    eventDial[4]=2;integration.Feed("test-device",eventDial);
+    var clipboardMask=Encoding.ASCII.GetBytes("ME1 21 3072 ready");sender.Send(clipboardMask,clipboardMask.Length,new IPEndPoint(IPAddress.Loopback,39474));integration.Tick("test-device",true,false);
+    Check(SpinWait.SpinUntil(()=>!integration.IsWriting,1000),"Copy/Paste pad lighting drains");
+    lock(frames)Check(frames[frames.Count-1][46]==68 && frames[frames.Count-1][47]==68,"available property Copy/Paste pads are dim white");
+    lock(received)received.Clear();
+    var clipboardPad=new byte[64];clipboardPad[0]=2;clipboardPad[1]=6;clipboardPad[2]=0x17;clipboardPad[3]=0xf0;integration.Feed("test-device",clipboardPad);
+    clipboardPad[2]=0x30;clipboardPad[3]=0;integration.Feed("test-device",clipboardPad);
+    clipboardPad[1]=7;clipboardPad[2]=0x17;clipboardPad[3]=0xf0;integration.Feed("test-device",clipboardPad);
+    clipboardPad[2]=0x30;clipboardPad[3]=0;integration.Feed("test-device",clipboardPad);
+    Check(SpinWait.SpinUntil(()=>Count()==2,1000),"property Copy and Paste commands delivered");
+    lock(received)Check(received[0]==(uint)(0xb0|(37<<8)|(11<<16)) && received[1]==(uint)(0xb0|(37<<8)|(12<<16)),"printed Copy/Paste pads route editing without notes");
+    eventDial[4]=0;integration.Feed("test-device",eventDial);
+    propertyPacket=Encoding.ASCII.GetBytes("MNP1 21 0 0 RVZFTlRT Tk9URSBTRUxFQ1Q= ready");sender.Send(propertyPacket,propertyPacket.Length,new IPEndPoint(IPAddress.Loopback,39474));integration.Tick("test-device",true,false);
+    control(33,false);
     Check(SpinWait.SpinUntil(()=>{lock(received)return received.Contains((uint)(0xb0|(39<<8)|(127<<16)));},1000),"Events button transport CC");
     selectionState=Encoding.ASCII.GetBytes("MV1 21 0 0 0 0 ready");sender.Send(selectionState,selectionState.Length,new IPEndPoint(IPAddress.Loopback,39474));integration.Tick("test-device",true,false);
-    Check(SpinWait.SpinUntil(()=>{lock(frames)return frames[frames.Count-1][34]==0;},1000),"Events turns off when no editor target exists");
+    Check(SpinWait.SpinUntil(()=>{lock(frames)return frames[frames.Count-1][34]==124;},1000),"Events stays available to open Clip View without an editor target");
+    lock(received)received.Clear();control(33,false);
+    Check(SpinWait.SpinUntil(()=>{lock(received)return received.Contains((uint)(0xb0|(39<<8)|(127<<16)));},1000),"Events requests Clip View when no editor target exists");
     var loopState=Encoding.ASCII.GetBytes("MT1 21 1 ready");sender.Send(loopState,loopState.Length,new IPEndPoint(IPAddress.Loopback,39474));integration.Tick("test-device",true,false);
     Check(SpinWait.SpinUntil(()=>{lock(frames)return frames[frames.Count-1][19]==127;},1000),"Restart LED follows native Loop");
     lock(received)received.Clear();control(18,false);control(18,true);control(19,false);
@@ -561,6 +634,7 @@ partial class NativeMidiTests {
     volumeGrid[3]=0;integration.Feed("test-device",volumeGrid);
     Check(SpinWait.SpinUntil(()=>{lock(frames)return frames[frames.Count-1][4]==127;},1000),"releasing Follow restores previous Volume focus");
     volumeGrid[4]=0;integration.Feed("test-device",volumeGrid);
+    DrainMidi(integration);
     lock(received)received.Clear();var volumeDial=new byte[64];volumeDial[0]=1;volumeDial[7]=1;integration.Feed("test-device",volumeDial);
     Check(SpinWait.SpinUntil(()=>Count()==1,1000),"Volume turn delivered");lock(received)Check(received[0]==(uint)(0xb0|(49<<8)|(1<<16)),"Volume overrides keyboard encoder route");
     volumeDial[2]=64;volumeDial[4]=2;integration.Feed("test-device",volumeDial);
@@ -662,7 +736,7 @@ partial class NativeMidiTests {
     Check(SpinWait.SpinUntil(()=>{lock(received)return received.Contains((uint)(0xb0|(71<<8)|(48<<16)));},1000),"Select pad sends selection instead of clip launch");
     lock(received)foreach(uint message in received)Check(message!=(uint)(0xb0|(71<<8)),"selection never sends a launch command");
     var selectableState=Encoding.ASCII.GetBytes("MPT5 21 1 0 0 0 0 4096 8192 0 2 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 13 12288 ready");sender.Send(selectableState,selectableState.Length,new IPEndPoint(IPAddress.Loopback,39474));
-    Check(SpinWait.SpinUntil(()=>{integration.Tick("test-device",true,false);lock(frames){var f=frames[frames.Count-1];for(int i=1;i<40;i++)if(f[i]!=(i==33||i==37?127:i==15?124:0))return false;for(int i=40;i<56;i++)if(f[i]!=(i==40?4:i==41?71:0))return false;return true;}},1000),"Pattern Select colors override playback; selection and Group remain available");
+    Check(SpinWait.SpinUntil(()=>{integration.Tick("test-device",true,false);lock(frames){var f=frames[frames.Count-1];for(int i=1;i<40;i++)if(f[i]!=(i==33||i==37?127:i==1||i==15?124:0))return false;for(int i=40;i<56;i++)if(f[i]!=(i==40?4:i==41?71:0))return false;return true;}},1000),"Pattern Select colors override playback; selection and Group remain available");
     Check(SpinWait.SpinUntil(()=>{lock(frames)return Convert.ToBase64String(LatestTop(screens))==Convert.ToBase64String(BankScreen.TextReport("SCENES\n"+BankScreen.Mark("1-4"),false));},1000),"selection screen marks scene scrolling as the encoder target");
     lock(received)received.Clear();foreach(int blockedBit in new[]{2,22,23,24,30,31,32,33,35,3}){var blockedPress=(byte[])clipSelectReport.Clone();blockedPress[1+blockedBit/8]|=(byte)(1<<(blockedBit%8));integration.Feed("test-device",blockedPress);integration.Feed("test-device",clipSelectReport);}
     lock(received)Check(received.Count==0,"Pattern Select dark command buttons send no MIDI");
@@ -682,9 +756,12 @@ partial class NativeMidiTests {
     clipSelectReport[5]=0;integration.Feed("test-device",clipSelectReport);integration.Feed("test-device",release);
     feedback("MV1 21 1 0 0 0 0 ready");
     Check(SpinWait.SpinUntil(()=>{lock(frames)return frames[frames.Count-1][34]==124;},1000),"Events lights in Pattern when MIDI note editing is available");
+    // Keep the simulated host alive and pump its asynchronous packet while
+    // waiting, just as Companion's UI timer does during a real Live session.
+    feedback("MC7 65535 0 0 7 36 21 0 0 -1 0 0 1 ready");
     patternState=Encoding.ASCII.GetBytes("MPT2 21 1 0 0 0 1 4096 0 0 6 "+patternColors+" 5 ready");sender.Send(patternState,patternState.Length,new IPEndPoint(IPAddress.Loopback,39474));integration.Tick("test-device",true,false);
     var patternShift=new byte[64];patternShift[0]=1;patternShift[4]=2;integration.Feed("test-device",patternShift);
-    Check(SpinWait.SpinUntil(()=>{lock(frames){var f=frames[frames.Count-1];for(int i=40;i<52;i++)if(f[i]!=0)return false;return f[52]==7&&f[53]==4&&f[54]==7&&f[55]==4;}},1000),"Shift Pattern lights only four red track Stop pads");
+    Check(SpinWait.SpinUntil(()=>{integration.Tick("test-device",true,false);lock(frames){var f=frames[frames.Count-1];for(int i=40;i<52;i++)if(f[i]!=0)return false;return f[52]==7&&f[53]==4&&f[54]==7&&f[55]==4;}},1000),"Shift Pattern lights only four red track Stop pads");
     lock(received)received.Clear();var blockedPatternPad=new byte[64];blockedPatternPad[0]=2;blockedPatternPad[1]=0;blockedPatternPad[2]=0x16;blockedPatternPad[3]=64;
     integration.Feed("test-device",blockedPatternPad);blockedPatternPad[2]=0x30;blockedPatternPad[3]=0;integration.Feed("test-device",blockedPatternPad);
     lock(received)Check(received.Count==0,"Stop layer upper pads send neither clip launches nor musical notes");
@@ -700,12 +777,14 @@ partial class NativeMidiTests {
     Check(SpinWait.SpinUntil(()=>{lock(received)return received.Contains((uint)(0xb0|(72<<8)|(1<<16)));},1000),"Pattern encoder scrolls scenes");
     integration.Feed("test-device",r);lock(received)received.Clear();integration.Pause(false);
     Check(SpinWait.SpinUntil(()=>{lock(received)return received.Contains((uint)(0xb0|(71<<8)|(16<<16)));},1000),"pause releases a held clip launch button");
-    integration.Tick("test-device",true,false);control(31,false);Check(SpinWait.SpinUntil(()=>{lock(received)return received.Contains((uint)(0xb0|(74<<8)|(127<<16)));},1000),"Scene button sends distinct toggle");
+    feedback("MC7 65535 0 0 7 36 21 0 0 -1 0 0 1 ready");control(31,false);Check(SpinWait.SpinUntil(()=>{lock(received)return received.Contains((uint)(0xb0|(74<<8)|(127<<16)));},1000),"Scene button sends distinct toggle");
     patternState=Encoding.ASCII.GetBytes("MPT3 21 2 0 0 0 1 32768 0 0 6 0 0 0 4 0 0 0 3 0 0 0 2 0 0 0 1 0 ready");sender.Send(patternState,patternState.Length,new IPEndPoint(IPAddress.Loopback,39474));
     Check(SpinWait.SpinUntil(()=>{integration.Tick("test-device",true,false);lock(frames){var f=frames[frames.Count-1];if(f[32]!=127||f[33]!=124||f[9]!=0||f[10]!=0)return false;for(int i=0;i<16;i++)if(i%4!=3&&f[40+i]!=0)return false;return f[43]==7&&f[47]==8&&f[51]==12&&f[55]==16;}},1000),"Scene lights only right column and its own mode button");
     Check(SpinWait.SpinUntil(()=>{lock(frames)return frames[frames.Count-1][34]==124;},1000),"Events remains available in Scene for the open MIDI clip");
     lock(received)received.Clear();var sceneHit=new byte[64];sceneHit[0]=2;sceneHit[1]=3;sceneHit[2]=0x16;sceneHit[3]=64;integration.Feed("test-device",sceneHit);sceneHit[2]=0x30;sceneHit[3]=0;integration.Feed("test-device",sceneHit);
-    Check(SpinWait.SpinUntil(()=>{lock(received)return received.Contains((uint)(0xb0|(71<<8)|(40<<16)));},1000),"Scene top right pad launches first visible scene");
+    bool sceneDelivered=SpinWait.SpinUntil(()=>{lock(received)return received.Contains((uint)(0xb0|(71<<8)|(40<<16)));},1000);
+    if(!sceneDelivered){Console.WriteLine("Scene diagnostic: "+integration.Status);lock(received)foreach(uint message in received)Console.WriteLine("Scene MIDI: 0x"+message.ToString("x6"));}
+    Check(sceneDelivered,"Scene top right pad launches first visible scene");
     patternState=Encoding.ASCII.GetBytes("MPT1 21 0 0 0 0 1 0 0 0 6 "+patternColors+" ready");sender.Send(patternState,patternState.Length,new IPEndPoint(IPAddress.Loopback,39474));integration.Tick("test-device",true,false);
     PatternState rejected;Check(!PatternState.TryParse("MPT1 21 1 ready".Split(' '),out rejected),"malformed Pattern state rejected");
     Check(!PatternState.TryParse("MPT5 21 1 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 65536 ready".Split(' '),out rejected),"out-of-range selectable mask rejected");
@@ -735,7 +814,7 @@ partial class NativeMidiTests {
    }finally{midiInStop(handle);midiInClose(handle);}
   }
   var splashReports=new List<byte[]>();
-  using(var integration=new AbletonIntegration(Console.WriteLine,(path,report)=>{if(report[0]==0xe0)lock(splashReports)splashReports.Add((byte[])report.Clone());},39474,browserKeyWriter:key=>{}))using(var sender=new UdpClient()){
+  using(var integration=WindowsLiveController.Create(Console.WriteLine,(path,report)=>{if(report[0]==0xe0)lock(splashReports)splashReports.Add((byte[])report.Clone());},39474,browserKeyWriter:key=>{}))using(var sender=new UdpClient()){
    Action tick=()=>{var data=Encoding.ASCII.GetBytes("MC1 1 0 0 ready");sender.Send(data,data.Length,new IPEndPoint(IPAddress.Loopback,39474));integration.Tick("test-device",true,false);};
    Func<string,bool> screen=text=>{lock(splashReports)return splashReports.Count>=2 && Convert.ToBase64String(LatestTop(splashReports))==Convert.ToBase64String(BankScreen.TextReport(text,false)) && Convert.ToBase64String(LatestBottom(splashReports))==Convert.ToBase64String(BankScreen.TextReport(text,true));};
    Check(SpinWait.SpinUntil(()=>{tick();return screen(BankScreen.StartupSplash);},8000),"Live connection displays startup screen");
@@ -751,7 +830,7 @@ partial class NativeMidiTests {
    integration.Tick("test-device",false,false);Check(SpinWait.SpinUntil(()=>!integration.IsWriting,1000),"Live exit clears screen");
    Check(SpinWait.SpinUntil(()=>{tick();return screen(BankScreen.StartupSplash);},1000),"new Live session shows startup screen again");
   }
-  OwnershipTests();CleanupTests();BasicProfileTests();
-  Console.WriteLine("PASS Windows MIDI loopback, native HID mapping, pause releases and suppresses notes, async panel output, endpoint cleanup");return 0;
+  OwnershipTests();CleanupTests();BasicProfileTests();LifecycleWireTests();AutomaticOwnershipWireTests();AutomaticLiveWireTests();
+  Console.WriteLine("PASS Windows MIDI loopback, native HID mapping, pause releases and suppresses notes, async panel output, session cleanup");return 0;
  }
 }

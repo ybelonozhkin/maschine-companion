@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "deluxemikromanager.engine": {
+        "type": "Project"
+      },
+      "deluxemikromanager.live": {
+        "type": "Project",
+        "dependencies": {
+          "DeluxeMikroManager.Engine": "[0.6.0, )"
+        }
+      }
+    }
+  }
+}

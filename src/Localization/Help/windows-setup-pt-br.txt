@@ -1,0 +1,5 @@
+A aplicação do instrumento produz o som. Abra o Deluxe Mikro Manager e conecte o Mikro por USB. Em Controlador, desconecte Controlador em espera. Escolha Deluxe Mikro Manager como entrada MIDI do instrumento. Em uma DAW, arme a faixa para gravação ou ative a monitorização.
+
+Controlador contém espera, tela, cor dos pads e configurações do botão Maschine. MIDI contém canal, aftertouch e duração das notas de Keyboard Arp. Dados abre padrões, registros e configurações. Inicialização controla o início ao entrar no Windows. Language e Pausar o gerenciador estão no painel de navegação.
+
+Para controlar o Live, verifique a User Library na página Ableton Live e escolha Instalar ou atualizar script. No Live, defina Control Surface: Deluxe Mikro Manager, Input: Deluxe Mikro Manager, Output: None. Ative Track para esta entrada e Ligar automaticamente ao Ableton Live no Manager.

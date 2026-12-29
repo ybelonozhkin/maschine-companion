@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "deluxemikromanager.engine": {
+        "type": "Project"
+      },
+      "deluxemikromanager.localization": {
+        "type": "Project"
+      }
+    }
+  }
+}

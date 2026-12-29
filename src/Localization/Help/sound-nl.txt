@@ -1,0 +1,11 @@
+Je instrument-app maakt het geluid. Controleer de MIDI-verbinding met deze stappen.
+
+1. Kies Deluxe Mikro Manager als MIDI-ingang in je instrument- of muziek-app.
+2. Laad een instrument en een klank of sample. Controleer volume en audio-uitgang.
+3. Stuur in een DAW de MIDI-ingang naar de instrumenttrack en schakel opnamegereedheid of monitoring in.
+4. Zet Manager pauzeren uit. Zet onder Windows ook Controller op stand-by uit. Sluit onder Android Mikro aan en geef USB-toestemming.
+5. Druk op Pad Mode of Keyboard en speel enkele pads. Kies voor een sample-instrument een bank met de toegewezen noten.
+
+Schakel in Live Track in voor de MIDI-ingang Deluxe Mikro Manager. Kies die ingang op de instrumenttrack voor gewoon MIDI-spel. De Live-oppervlaktebediening stel je in op de pagina Ableton Live van Manager.
+
+Volg bij verbindingsproblemen de actie die Manager toont. Details staan onder Windows in Gegevens > Logboeken > Rapport bekijken en onder Android in Over > Diagnostiek. Controleer een rapport voordat je het naar acceleratordeluxe@gmail.com stuurt.

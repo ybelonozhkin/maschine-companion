@@ -1,0 +1,19 @@
+El sonido lo produce tu aplicación de instrumentos. Conecta Mikro y selecciona Deluxe Mikro Manager como entrada MIDI del instrumento. En una DAW, arma la pista del instrumento o activa la monitorización.
+
+Pad Mode toca un banco de 16 notas. Gira el encoder para cambiar de banco. Keyboard distribuye las notas según una escala. Chords toca un acorde por pad. Note Repeat repite los pads mantenidos; en Keyboard y Chords controla Arp.
+
+En Keyboard, pulsa el encoder para restablecer la octava inicial de la tónica actual. Mantén Shift y pulsa el encoder para restablecer la tónica y la nota inicial al do central (MIDI 60).
+
+Pulsa Chords para abrir los ajustes de acordes. Selecciona Bank, Type, Root Note, Scale, Scale Mode, Inversion o Voicing con las flechas y cambia el valor con el encoder. Mantén Shift para cambiar Root Note por octavas. Harmonizer construye el tipo de acorde elegido en cada pad. Triads, Sevenths, Suspended/Add9 y Open ofrecen disposiciones listas para tocar, basadas en reglas musicales. Keyboard y Chords comparten Root Note y Scale. Chords es experimental.
+
+En Chords, pulsa Note Repeat para abrir Arp. Type elige el orden: Up, Down, Up-Down, Played o Chord. Played sigue el orden en que pulsaste los pads; Chord repite juntos todos los acordes mantenidos. Shift + Note Repeat alterna Latch. Chords vuelve a los ajustes de acordes mientras Arp continúa. Vuelve a pulsar Note Repeat con sus ajustes abiertos para desactivar Arp.
+
+Elige Strum como Arp Type para escalonar brevemente las notas del acorde. En la página Strum, ajusta el tiempo entre la primera y la última nota; en Direction, elige Up, Down o Alternate. Cada golpe toca un strum. Type Chord repite los strums en la cuadrícula rítmica, acortándolos cuando hace falta para ajustarse a Rate y Gate. Usa un instrumento polifónico o un sample distribuido cromáticamente.
+
+Con los controles autónomos, Play, Stop y Rec controlan el patrón local. Con los controles de Live conectados en Windows, controlan el transporte de Live.
+
+En el secuenciador Step local, toca un pad para añadir o quitar un paso. Mantén un paso para ver sus parámetros. Elige Velocity, Length o Chance con las flechas y gira el encoder. Shift permite cambios mayores. Mantén varios pasos para editarlos juntos. Suelta los pads para volver a Step. Length es la duración como porcentaje de un paso de cuadrícula. Chance es la probabilidad de que suene la nota en cada vuelta del patrón.
+
+Color de pads de instrumento personaliza Pad Mode, Keyboard y Chords en autónomo. Está en Controlador en Windows y en Ajustes en Android. Las tónicas usan un color de contraste.
+
+En los ajustes MIDI, elige Duración fija de notas de Keyboard Arp y ajusta de 1 a 2000 ms. Las notas de alturas distintas pueden solaparse; repetir una altura inicia una nota nueva. La página Length de Arp cambia la duración en pasos de 10 ms. Para una duración relativa al tempo, desactiva la duración fija en Windows o elige Seguir gate de Arp en Android. El release del instrumento define la cola del sonido después del note-off.

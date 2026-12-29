@@ -1,0 +1,19 @@
+소리는 악기 앱에서 나옵니다. Mikro를 연결하고 악기의 MIDI 입력으로 Deluxe Mikro Manager를 선택하세요. DAW에서는 악기 트랙을 녹음 대기 상태로 설정하거나 모니터링을 켜세요.
+
+Pad Mode는 16개 노트로 구성된 뱅크를 연주합니다. 인코더를 돌려 뱅크를 바꾸세요. Keyboard는 음계에 따라 패드를 배치하고, Chords는 패드마다 코드 전체를 연주합니다. Note Repeat는 누르고 있는 패드를 반복하며 Keyboard와 Chords에서는 Arp를 제어합니다.
+
+Keyboard에서 인코더를 누르면 현재 근음의 시작 옥타브가 초기화됩니다. Shift를 누른 채 인코더를 누르면 근음과 시작 노트가 가운데 C (MIDI 60)로 돌아갑니다.
+
+Chords를 누르면 코드 설정이 열립니다. 화살표로 Bank, Type, Root Note, Scale, Scale Mode, Inversion, Voicing을 선택하고 인코더로 값을 바꾸세요. Shift를 누른 채 Root Note를 바꾸면 옥타브 단위로 이동합니다. Harmonizer는 각 패드에 선택한 유형의 코드를 만듭니다. Triads, Sevenths, Suspended/Add9, Open은 음악 이론에 기반한 연주용 뱅크입니다. Keyboard와 Chords는 Root Note와 Scale을 공유합니다. Chords는 실험적 기능입니다.
+
+Chords에서 Note Repeat를 누르면 Arp가 열립니다. Type은 노트 순서를 Up, Down, Up-Down, Played, Chord 중에서 선택합니다. Played는 패드를 누른 순서를 따르고 Chord는 누르고 있는 모든 코드를 함께 반복합니다. Shift + Note Repeat는 Latch를 전환합니다. Chords를 누르면 Arp를 계속 재생하면서 코드 설정으로 돌아갑니다. Arp 설정이 열린 상태에서 Note Repeat를 다시 누르면 Arp가 꺼집니다.
+
+코드의 노트가 짧은 간격으로 차례로 시작되게 하려면 Arp Type에서 Strum을 선택하세요. Strum 페이지는 첫 노트부터 마지막 노트까지의 시간을, Direction은 Up, Down, Alternate를 선택합니다. 패드를 칠 때마다 스트럼이 한 번 재생됩니다. Type을 Chord로 선택하면 리듬 그리드에 맞춰 스트럼이 반복되며, 필요한 경우 Rate와 Gate에 맞게 길이가 줄어듭니다. 코드를 들으려면 폴리포닉 악기 또는 반음계로 배치된 샘플을 사용하세요.
+
+독립 제어에서는 Play, Stop, Rec가 로컬 패턴을 제어합니다. Windows에서 Live 제어가 연결되면 이 버튼들은 Live의 재생과 녹음을 제어합니다.
+
+로컬 Step 시퀀서에서는 패드를 짧게 눌러 스텝을 추가하거나 제거합니다. 스텝을 누르고 있으면 매개변수가 표시됩니다. 화살표로 Velocity, Length, Chance를 선택하고 인코더로 값을 바꾸세요. Shift를 누르면 더 큰 단위로 바뀝니다. 여러 스텝을 누르고 함께 편집할 수도 있습니다. 패드를 놓으면 Step 페이지로 돌아갑니다. Length는 현재 그리드 한 스텝 길이에 대한 백분율입니다. Chance는 패턴이 반복될 때 노트가 재생될 확률입니다.
+
+악기 패드 색상으로 독립 제어의 Pad Mode, Keyboard, Chords 색상을 바꿀 수 있습니다. Windows에서는 컨트롤러, Android에서는 설정에 있습니다. 근음은 대비되는 색상으로 표시됩니다.
+
+MIDI 설정에서 Keyboard Arp 노트 길이 고정을 켜고 1~2000 ms로 설정할 수 있습니다. 다른 음높이의 노트는 겹칠 수 있고, 같은 음높이를 반복하면 새 노트가 시작됩니다. Arp의 Length 페이지는 10 ms 단위로 길이를 바꿉니다. 템포에 비례하는 길이를 사용하려면 Windows에서는 길이 고정을 끄고 Android에서는 Arp 게이트 따르기를 선택하세요. note-off 이후의 여운은 악기의 릴리스로 조절하세요.

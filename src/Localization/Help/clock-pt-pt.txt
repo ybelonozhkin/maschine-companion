@@ -1,0 +1,9 @@
+O relógio interno sincroniza Note Repeat, Arp e o padrão Step local. Tempo ajusta a velocidade. Play e Stop controlam o padrão local.
+
+Para seguir outra aplicação musical, escolha uma entrada de relógio MIDI externo e envie o relógio da aplicação para essa entrada. O ritmo segue o relógio recebido. Se a aplicação enviar MIDI Start, Continue e Stop, essas mensagens controlam a reprodução local.
+
+Em Windows, escolha MIDI > MIDI externo > Entrada externa no tabuleiro. Com Deluxe Mikro Manager Send como entrada, envie o relógio da aplicação musical para a respetiva saída MIDI Deluxe Mikro Manager.
+
+Em Android, escolha Relógio MIDI externo em Definições e envie o relógio para a entrada MIDI Clock do Manager.
+
+Os padrões locais gravados ou editados são guardados automaticamente em MIDI. A aplicação do instrumento produz o som.

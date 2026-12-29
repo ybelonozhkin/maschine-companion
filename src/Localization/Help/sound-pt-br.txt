@@ -1,0 +1,11 @@
+A aplicação do instrumento produz o som. Verifique a conexão MIDI com estes passos.
+
+1. Escolha Deluxe Mikro Manager como entrada MIDI no instrumento ou aplicação musical.
+2. Carregue um instrumento e um som ou sample. Verifique o volume e a saída de áudio.
+3. Em uma DAW, encaminhe a entrada MIDI para a faixa do instrumento e arme a faixa para gravação ou ative a monitorização.
+4. Desconecte Pausar o gerenciador. Em Windows, desconecte também Controlador em espera. Em Android, conecte o Mikro e permita o acesso USB.
+5. Pressione Pad Mode ou Keyboard e toque alguns pads. Num instrumento de samples, escolha um banco que contenha as notas atribuídas.
+
+No Live, ative Track para a entrada MIDI Deluxe Mikro Manager. Para tocar MIDI normalmente, escolha essa entrada na faixa do instrumento. A configuração da superfície de controle está na página Ableton Live do Manager.
+
+Se a conexão precisar de atenção, siga a ação indicada pelo Manager. Os detalhes estão em Dados > Registros > Ver relatório em Windows e em Sobre > Diagnóstico em Android. Reveja o relatório antes de o enviar para acceleratordeluxe@gmail.com.

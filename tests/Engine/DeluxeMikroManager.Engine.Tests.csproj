@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <StartupObject>EngineTestRunner</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Localization/DeluxeMikroManager.Localization.csproj" />
+
+    <Compile Include="..\UiLanguageTests.cs" />
+    <Compile Include="..\PerformanceControlsTests.cs" />
+    <Compile Include="..\InstrumentBrowserTests.cs" />
+    <Compile Include="..\ControllerPowerHoldTests.cs;..\ControllerPowerLightTests.cs" />
+    <Compile Include="..\AftertouchTests.cs;..\MikroInputTests.cs;..\NoteRepeatTests.cs;..\MidiAutosaveTests.cs;..\UsbBasicInputTests.cs" />
+    <ProjectReference Include="..\..\src\Engine\DeluxeMikroManager.Engine.csproj" />
+  </ItemGroup>
+</Project>

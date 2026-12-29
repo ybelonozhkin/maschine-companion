@@ -1,0 +1,9 @@
+내부 클록은 Note Repeat, Arp, 로컬 Step 패턴을 동기화합니다. Tempo로 속도를 설정하고 Play와 Stop으로 로컬 패턴을 제어합니다.
+
+다른 음악 앱과 동기화하려면 외부 MIDI 클록 입력을 선택하고 해당 앱의 클록을 Manager의 클록 입력으로 보내세요. 타이밍은 수신한 클록을 따릅니다. 앱이 MIDI Start, Continue, Stop을 보내면 이 메시지가 로컬 재생도 제어합니다.
+
+Windows에서는 트레이에서 MIDI > 외부 MIDI > 외부 입력을 선택하세요. 입력으로 Deluxe Mikro Manager Send를 선택했다면 음악 앱의 Deluxe Mikro Manager MIDI 출력으로 클록을 보내세요.
+
+Android에서는 설정의 외부 MIDI 클록을 선택하고 음악 앱에서 Manager의 MIDI Clock 입력으로 클록을 보내세요.
+
+녹음하거나 편집한 로컬 패턴은 MIDI로 자동 저장됩니다. 소리는 악기 앱에서 나옵니다.

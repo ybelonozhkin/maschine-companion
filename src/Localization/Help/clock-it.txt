@@ -1,0 +1,9 @@
+Il clock interno sincronizza Note Repeat, Arp e il pattern Step locale. Tempo ne regola la velocità. Play e Stop controllano il pattern locale.
+
+Per seguire un’altra app musicale, scegli un ingresso di clock MIDI esterno e invia lì il clock dell’app. Il ritmo segue il clock ricevuto. Se l’app invia MIDI Start, Continue e Stop, questi messaggi controllano la riproduzione locale.
+
+In Windows, scegli MIDI > MIDI esterno > Ingresso esterno dal menu dell’icona di notifica. Con Deluxe Mikro Manager Send come ingresso, invia il clock dall’app musicale alla sua uscita MIDI Deluxe Mikro Manager.
+
+In Android, scegli Clock MIDI esterno in Impostazioni e invia il clock all’ingresso MIDI Clock di Manager.
+
+I pattern locali registrati o modificati vengono salvati automaticamente come MIDI. Il suono viene prodotto dall’app strumento.

@@ -1,0 +1,17 @@
+<Project>
+ <PropertyGroup>
+  <DmmBuildId Condition="'$(DmmBuildId)' == ''">unstamped</DmmBuildId>
+  <DmmRevision Condition="'$(DmmRevision)' == ''">unknown</DmmRevision>
+  <DmmChannel Condition="'$(DmmChannel)' == ''">development</DmmChannel>
+  <InformationalVersion>$(ProductVersion)+$(DmmBuildId).$(DmmRevision)</InformationalVersion>
+  <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+ </PropertyGroup>
+ <ItemGroup>
+  <AssemblyMetadata Include="BuildId" Value="$(DmmBuildId)" />
+  <AssemblyMetadata Include="Revision" Value="$(DmmRevision)" />
+  <AssemblyMetadata Include="SourceHash" Value="$(DmmSourceHash)" />
+  <AssemblyMetadata Include="SourceModified" Value="$(DmmSourceModified)" />
+  <AssemblyMetadata Include="BuildChannel" Value="$(DmmChannel)" />
+  <AssemblyMetadata Include="BuildUtc" Value="$(DmmBuildUtc)" />
+ </ItemGroup>
+</Project>

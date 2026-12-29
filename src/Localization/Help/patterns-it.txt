@@ -1,0 +1,21 @@
+Registrare un pattern locale
+
+1. Scegli Pad Mode, Keyboard o Chords.
+2. Premi Rec, suona le note e premi nuovamente Rec per terminare la registrazione.
+3. Usa Play e Stop per riprodurre il pattern locale.
+
+Creare un pattern con Step
+
+1. Scegli un suono e premi Step.
+2. Tocca i pad per aggiungere o rimuovere passi. Il primo passo di un pattern vuoto avvia la riproduzione quando è disponibile un clock.
+3. Tieni premuto un passo, scegli Velocity, Length o Chance con le frecce e ruota l’encoder. Shift aumenta gli incrementi. Rilascia il pad per tornare al pattern.
+
+I pattern locali vengono salvati automaticamente in MIDI con note, velocity e durate. Il suono viene prodotto dallo strumento.
+
+In Windows, apri Dati > Backup dei pattern MIDI > Apri cartella. I file sono in Documents / Deluxe Mikro Manager / MIDI Autosave. Sequencer a passi > Salva file MIDI… dal menu dell’icona di notifica esporta un’altra copia nella posizione scelta.
+
+In Android, apri Pattern e scegli Condividi ultimo MIDI. I backup sono in Downloads / Deluxe Mikro Manager / MIDI Autosave.
+
+Apri un backup MIDI nell’app musicale e scegli uno strumento per continuare a modificare e suonare. Un nuovo pattern locale conserva i backup precedenti nella cartella.
+
+Questi passaggi riguardano il pattern locale di Manager. Con i controlli Live collegati su Windows, Play, Stop e Rec gestiscono il trasporto di Live e Step modifica una clip di Live.

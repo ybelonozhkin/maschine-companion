@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><TargetFramework>netstandard2.0</TargetFramework><AssemblyName>DeluxeMikroManager.Localization</AssemblyName></PropertyGroup>
+ <ItemGroup><EmbeddedResource Include="Help/**/*.txt" LogicalName="Dmm.Help.%(Filename)" /><EmbeddedResource Include="Guides/**/*.md" LogicalName="Dmm.Guides.%(Filename)" /></ItemGroup>
+ <Import Project="CatalogStamp.props" />
+ <Target Name="ValidateTextCatalog" BeforeTargets="BeforeBuild">
+  <GetFileHash Files="strings.csv"><Output TaskParameter="Items" ItemName="CsvStamp" /></GetFileHash>
+  <GetFileHash Files="languages.json"><Output TaskParameter="Items" ItemName="LanguageStamp" /></GetFileHash>
+  <GetFileHash Files="help-topics.json"><Output TaskParameter="Items" ItemName="HelpStamp" /></GetFileHash>
+  <GetFileHash Files="guide-topics.json"><Output TaskParameter="Items" ItemName="GuideStamp" /></GetFileHash>
+  <Error Condition="'@(CsvStamp->'%(FileHash)')' != '$(CatalogCsvHash)' Or '@(LanguageStamp->'%(FileHash)')' != '$(CatalogLanguagesHash)' Or '@(HelpStamp->'%(FileHash)')' != '$(CatalogHelpHash)'" Text="Text catalog changed. Run python scripts/localize.py before building." />
+  <Error Condition="'@(GuideStamp->'%(FileHash)')' != '$(CatalogGuidesHash)'" Text="Guide catalog changed. Run python scripts/localize.py before building." />
+ </Target>
+</Project>

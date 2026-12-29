@@ -1,0 +1,21 @@
+Ein lokales Pattern aufnehmen
+
+1. Wählen Sie Pad Mode, Keyboard oder Chords.
+2. Drücken Sie Rec, spielen Sie die Noten und drücken Sie erneut Rec, um die Aufnahme zu beenden.
+3. Play und Stop steuern die Wiedergabe des lokalen Patterns.
+
+Ein Pattern mit Step erstellen
+
+1. Wählen Sie einen Klang und drücken Sie Step.
+2. Tippen Sie Pads an, um Schritte hinzuzufügen oder zu entfernen. Der erste Schritt eines leeren Patterns startet die Wiedergabe, sobald ein Takt verfügbar ist.
+3. Halten Sie einen Schritt, wählen Sie Velocity, Length oder Chance mit den Pfeilen und drehen Sie den Encoder. Shift vergrößert die Änderungsschritte. Lassen Sie das Pad los, um zum Pattern zurückzukehren.
+
+Lokale Patterns werden automatisch als MIDI mit Noten, Anschlagstärken und Dauern gespeichert. Der Klang kommt aus Ihrer Instrumenten-App.
+
+Öffnen Sie unter Windows Daten > MIDI-Pattern-Sicherungen > Ordner öffnen. Die Sicherungen liegen in Documents / Deluxe Mikro Manager / MIDI Autosave. Step-Sequencer > MIDI-Datei speichern… im Tray exportiert eine zusätzliche Kopie an einen gewählten Ort.
+
+Öffnen Sie unter Android Patterns und wählen Sie Letzte MIDI-Datei teilen. Sicherungen liegen in Downloads / Deluxe Mikro Manager / MIDI Autosave.
+
+Öffnen Sie eine MIDI-Sicherung in Ihrer Musik-App und wählen Sie ein Instrument, um weiterzuarbeiten. Ein neues lokales Pattern lässt frühere Sicherungen im Ordner bestehen.
+
+Diese Schritte gelten für das lokale Pattern von Manager. Bei verbundener Live-Steuerung unter Windows bedienen Play, Stop und Rec den Transport von Live; Step bearbeitet einen Live-Clip.

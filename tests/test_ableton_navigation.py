@@ -5,7 +5,7 @@ import types
 import unittest
 
 
-path = pathlib.Path(__file__).parents[1] / "ableton/MikroCompanion/navigation.py"
+path = pathlib.Path(__file__).parents[1] / "integrations/ableton/Deluxe_Mikro_Manager/navigation.py"
 spec = importlib.util.spec_from_file_location("navigation_test", path)
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
@@ -71,6 +71,28 @@ class NavigationTests(unittest.TestCase):
         self.assertEqual(self.song.current_song_time, 6)
         self.assertTrue(self.song.is_playing)
         self.assertEqual(self.song.start_calls + self.song.continue_calls, 0)
+
+    def test_events_navigation_uses_clip_cursor_and_closes_on_target_change(self):
+        from unittest.mock import Mock
+        selection = types.SimpleNamespace(enabled=True, clip=object(), sync=Mock(),
+            insertion_turn=Mock(), insertion_label=Mock(return_value="2.1.1"))
+        nav = module.Navigation(self.song, selection)
+        nav.toggle()
+        nav.turn(3, True)
+        selection.insertion_turn.assert_called_once_with(3, True)
+        self.assertEqual(self.song.current_song_time, 0)
+        self.assertEqual(self.song.start_time, 0)
+        self.assertIn(" 1 2 ", nav.packet(1))
+        self.assertGreater(selection.sync.call_args.args[0], 0)
+        nav.navigate(1)
+        self.assertEqual(nav.page, 0)
+        nav.toggle()
+        self.assertFalse(nav.enabled)
+        nav.toggle()
+        selection.clip = object()
+        nav.turn(1)
+        self.assertFalse(nav.enabled)
+        self.assertEqual(selection.insertion_turn.call_count, 1)
 
     def test_markers_no_wrap_no_markers_and_deleted_marker(self):
         self.nav.toggle()

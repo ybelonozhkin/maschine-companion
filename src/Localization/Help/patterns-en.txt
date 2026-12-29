@@ -1,0 +1,21 @@
+Record a local pattern
+
+1. Choose Pad Mode, Keyboard or Chords.
+2. Press Rec, play your notes, then press Rec again to finish recording.
+3. Use Play and Stop to play back the local pattern.
+
+Build a pattern with Step
+
+1. Choose a sound, then press Step.
+2. Tap pads to add or remove steps. The first step in an empty pattern starts playback when clock is available.
+3. Hold a step, choose Velocity, Length or Chance with the arrows, then turn the encoder. Hold Shift for larger changes. Release the step to return to the pattern.
+
+Your local patterns are saved automatically as MIDI. The files contain the pattern’s notes, velocities and durations. Your music app supplies the sound.
+
+On Windows, open Data > MIDI pattern backups > Open folder. Backups are in Documents / Deluxe Mikro Manager / MIDI Autosave. The tray’s Step sequencer > Save MIDI file… exports another copy to a location you choose.
+
+On Android, open Patterns and choose Share latest MIDI. Backups are in Downloads / Deluxe Mikro Manager / MIDI Autosave.
+
+Open a MIDI backup in your music app, then choose an instrument to continue editing and playing it. Starting a new local pattern keeps earlier backup files in their folder.
+
+These steps apply to Manager’s local pattern. With Live controls connected on Windows, Play, Stop and Rec control Live’s transport, and Step edits a Live clip.

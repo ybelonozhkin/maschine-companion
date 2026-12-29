@@ -1,0 +1,19 @@
+Your instrument app supplies the sound. Connect Mikro and select Deluxe Mikro Manager as your instrument’s MIDI input. In a DAW, arm the instrument track or enable monitoring to hear the pads.
+
+Pad Mode plays a bank of 16 notes. Turn the encoder to change banks. Keyboard uses a scale layout. Chords plays an entire chord from each pad. Note Repeat repeats held pads; in Keyboard and Chords it controls Arp.
+
+In Keyboard, press the encoder to reset the starting octave for the current root. Hold Shift and press the encoder to reset the root and starting note to middle C (MIDI 60).
+
+Press Chords to open chord settings. Use the arrows to choose Bank, Type, Root Note, Scale, Scale Mode, Inversion or Voicing, then turn the encoder to change the value. Hold Shift while changing Root Note to move by octaves. Harmonizer builds the selected chord type on each pad. Triads, Sevenths, Suspended/Add9 and Open voicings provide ready-to-play banks based on musical rules. Keyboard and Chords share Root Note and Scale. Chords is experimental.
+
+In Chords, press Note Repeat to open Arp. Type chooses the note order: Up, Down, Up-Down, Played or Chord. Played follows your pad-press order; Chord repeats all held chords together. Shift + Note Repeat toggles Latch. Press Chords to return to chord settings while Arp continues. Press Note Repeat again while its settings are open to turn Arp off.
+
+For a short roll, choose Strum as the Arp Type. On the Strum page, set the time from the first to the last note, then choose Up, Down or Alternate on Direction. Each pad strike plays one roll. Choose Chord instead to repeat rolls on the rhythmic grid; the roll shortens when needed to fit the rate and gate. Use a polyphonic instrument or a chromatically mapped sample to hear the chord.
+
+With standalone controls, Play, Stop and Rec control the local pattern. With Live controls connected on Windows, these buttons control Live’s transport.
+
+In the local Step sequencer, tap a pad to add or remove a step. Hold a step to view its parameters. Use the arrows for Velocity, Length or Chance, then turn the encoder to change the value. Hold Shift for larger changes. Hold several steps to edit them together. Release the pads to return to the Step page. Length is a percentage of the current grid step. Chance controls how often the note plays as the pattern loops.
+
+Choose Instrument pad color to personalize standalone Pad Mode, Keyboard and Chords. On Windows, this is on Controller; on Android, it is in Settings. Root notes use a contrasting color.
+
+For Keyboard Arp, choose Fixed Keyboard Arp note length in the MIDI settings and set a duration from 1 to 2000 ms. Different pitches can overlap; a repeated pitch starts a fresh note. In Arp, the Length page adjusts the duration in 10 ms steps. For tempo-relative duration, turn off the fixed-length switch on Windows or choose Follow Arp gate on Android. Adjust the release in your instrument to shape the sound after note-off.

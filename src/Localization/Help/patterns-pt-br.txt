@@ -1,0 +1,21 @@
+Gravar um padrão local
+
+1. Escolha Pad Mode, Keyboard ou Chords.
+2. Pressione Rec, toque as notas e pressione novamente Rec para terminar a gravação.
+3. Use Play e Stop para reproduzir o padrão local.
+
+Criar um padrão com Step
+
+1. Escolha um som e pressione Step.
+2. Toque nos pads para adicionar ou remover passos. O primeiro passo de um padrão vazio inicia a reprodução quando há relógio disponível.
+3. Mantenha um passo pressionado, escolha Velocity, Length ou Chance com as setas e rode o encoder. Shift aumenta os incrementos. Solte o pad para voltar ao padrão.
+
+Os padrões locais são salvos automaticamente em MIDI com notas, velocidades e durações. O som vem do instrumento.
+
+Em Windows, abra Dados > Cópias de padrões MIDI > Abrir pasta. Os arquivos estão em Documents / Deluxe Mikro Manager / MIDI Autosave. Sequenciador de passos > Salvar arquivo MIDI… no tabuleiro exporta uma cópia adicional para o local escolhido.
+
+Em Android, abra Padrões e escolha Compartilhar último MIDI. As cópias ficam em Downloads / Deluxe Mikro Manager / MIDI Autosave.
+
+Abra uma cópia MIDI na aplicação musical e escolha um instrumento para continuar a editar e tocar. Um novo padrão local mantém as cópias anteriores na pasta.
+
+Estes passos aplicam-se ao padrão local do Manager. Com os controles Live conectados em Windows, Play, Stop e Rec controlam o transporte do Live e Step edita um clip Live.

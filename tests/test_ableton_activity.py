@@ -3,7 +3,7 @@ import pathlib
 import unittest
 from unittest.mock import Mock
 
-path = pathlib.Path(__file__).parents[1] / "ableton/MikroCompanion/activity.py"
+path = pathlib.Path(__file__).parents[1] / "integrations/ableton/Deluxe_Mikro_Manager/activity.py"
 spec = importlib.util.spec_from_file_location("sampler_activity", path)
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)

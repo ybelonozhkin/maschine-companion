@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <AssemblyName>DeluxeMikroManager.Engine</AssemblyName>
+    <RootNamespace>DeluxeMikroManager.Engine</RootNamespace>
+    <Description>Portable musical state and Mikro input decoding. Platform hosts own device I/O and scheduling.</Description>
+  </PropertyGroup>
+</Project>

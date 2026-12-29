@@ -1,13 +1,12 @@
 param([switch]$BasicOnly)
-$projectRoot = Split-Path -Parent $PSScriptRoot
+$root = Split-Path -Parent $PSScriptRoot
 $ErrorActionPreference = 'Stop'
-Set-Location $projectRoot
+Set-Location $root
 if (Get-Process -Name MaschineCompanion -ErrorAction SilentlyContinue) { throw 'Exit the companion before running the MIDI loopback test.' }
-$compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
-$framework = Split-Path -Parent $compiler
-$uiaArgs = @("/reference:$framework\WPF\UIAutomationClient.dll", "/reference:$framework\WPF\UIAutomationTypes.dll", "/reference:$framework\WPF\WindowsBase.dll")
-$companionSources = @(& (Join-Path $projectRoot 'scripts\Get-CompanionSources.ps1'))
-& $compiler @uiaArgs /nologo /target:exe /platform:x64 /win32manifest:src\native\Midi.manifest /main:NativeMidiTests /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /out:bin\NativeMidiTests.exe @companionSources tests\NativeMidiTests.cs tests\BasicMidiIntegrationTests.cs
-if ($LASTEXITCODE -ne 0) { throw 'MIDI test compilation failed' }
-if ($BasicOnly) { & .\bin\NativeMidiTests.exe --basic-only } else { & .\bin\NativeMidiTests.exe }
-if ($LASTEXITCODE -ne 0) { throw 'MIDI loopback test failed' }
+if (!(Test-Path -LiteralPath bin\CompanionMidi.dll)) { throw 'Build the native MIDI bridge first: scripts\Build.ps1.' }
+$dotnet = & (Join-Path $root 'scripts\Resolve-DotNet.ps1')
+& $dotnet build tests\Windows\DeluxeMikroManager.Windows.Tests.csproj --configuration Release --nologo
+if ($LASTEXITCODE -ne 0) { throw 'MIDI test build failed.' }
+if ($BasicOnly) { & .\bin\DeluxeMikroManager.Windows.Tests.exe --basic-midi }
+else { & .\bin\DeluxeMikroManager.Windows.Tests.exe --midi }
+if ($LASTEXITCODE -ne 0) { throw 'Windows MIDI Services loopback failed.' }

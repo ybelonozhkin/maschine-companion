@@ -1,0 +1,9 @@
+De interne klok synchroniseert Note Repeat, Arp en het lokale Step-patroon. Tempo regelt de snelheid. Play en Stop bedienen het lokale patroon.
+
+Kies om een andere muziek-app te volgen een externe MIDI-klokingang en stuur de klok van die app daarheen. Het ritme volgt de ontvangen klok. Als de app MIDI Start, Continue en Stop verstuurt, regelen die berichten ook het lokale afspelen.
+
+Kies onder Windows via het systeemvak MIDI > Externe MIDI > Externe ingang. Als Deluxe Mikro Manager Send als ingang is gekozen, stuur je de klok vanuit de muziek-app naar de MIDI-uitgang Deluxe Mikro Manager.
+
+Kies onder Android Externe MIDI-klok in Instellingen en stuur de klok naar de MIDI Clock-ingang van Manager.
+
+Opgenomen of bewerkte lokale patronen worden automatisch als MIDI opgeslagen. Je instrument-app maakt het geluid.

@@ -1,0 +1,21 @@
+Nagrywanie lokalnego patternu
+
+1. Wybierz Pad Mode, Keyboard lub Chords.
+2. Naciśnij Rec, zagraj nuty i ponownie naciśnij Rec, aby zakończyć nagrywanie.
+3. Play i Stop sterują odtwarzaniem lokalnego patternu.
+
+Tworzenie patternu w Step
+
+1. Wybierz brzmienie i naciśnij Step.
+2. Dotykaj padów, aby dodawać lub usuwać kroki. Pierwszy krok pustego patternu uruchamia odtwarzanie, jeśli dostępny jest zegar.
+3. Przytrzymaj krok, wybierz Velocity, Length lub Chance strzałkami i obróć enkoder. Shift zwiększa przyrost zmian. Puść pad, aby wrócić do patternu.
+
+Lokalne patterny zapisują się automatycznie jako MIDI z nutami, velocity i długościami. Dźwięk pochodzi z instrumentu.
+
+W Windows otwórz Dane > Kopie sekwencji MIDI > Otwórz folder. Pliki są w Documents / Deluxe Mikro Manager / MIDI Autosave. Sekwencer krokowy > Zapisz plik MIDI… w zasobniku eksportuje dodatkową kopię do wybranego miejsca.
+
+W Androidzie otwórz Patterny i wybierz Udostępnij ostatni MIDI. Kopie są w Downloads / Deluxe Mikro Manager / MIDI Autosave.
+
+Otwórz kopię MIDI w aplikacji muzycznej i wybierz instrument, aby kontynuować pracę. Nowy lokalny pattern zachowuje poprzednie kopie w folderze.
+
+Te kroki dotyczą lokalnego patternu Manager. Po połączeniu sterowania Live w Windows Play, Stop i Rec obsługują transport Live, a Step edytuje klip Live.

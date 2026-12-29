@@ -4,7 +4,7 @@ import types
 import unittest
 from unittest.mock import Mock
 
-path = pathlib.Path(__file__).parents[1] / "ableton/MikroCompanion/browser.py"
+path = pathlib.Path(__file__).parents[1] / "integrations/ableton/Deluxe_Mikro_Manager/browser.py"
 spec = importlib.util.spec_from_file_location("browser_test", path)
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)

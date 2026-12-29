@@ -1,0 +1,19 @@
+Je instrument-app maakt het geluid. Sluit Mikro aan en kies Deluxe Mikro Manager als MIDI-ingang van het instrument. Zet in een DAW de instrumenttrack klaar voor opname of schakel monitoring in.
+
+Pad Mode speelt een bank van 16 noten. Draai aan de encoder om van bank te wisselen. Keyboard verdeelt de pads volgens een toonladder. Chords speelt een akkoord per pad. Note Repeat herhaalt ingedrukte pads; in Keyboard en Chords bedient deze knop Arp.
+
+Druk in Keyboard op de encoder om het beginoctaaf voor de huidige grondtoon te herstellen. Houd Shift ingedrukt en druk op de encoder om de grondtoon en beginnoot op de centrale C (MIDI 60) terug te zetten.
+
+Druk op Chords voor de akkoordinstellingen. Kies met de pijlen Bank, Type, Root Note, Scale, Scale Mode, Inversion of Voicing en draai aan de encoder om de waarde te wijzigen. Met Shift verander je Root Note per octaaf. Harmonizer bouwt het gekozen akkoordtype op elke pad. Triads, Sevenths, Suspended/Add9 en Open bieden speelklaar gezette akkoorden op basis van muziektheorie. Keyboard en Chords delen Root Note en Scale. Chords is experimenteel.
+
+Druk in Chords op Note Repeat om Arp te openen. Type kiest de notenvolgorde: Up, Down, Up-Down, Played of Chord. Played volgt de volgorde van je padaanslagen; Chord herhaalt alle vastgehouden akkoorden tegelijk. Shift + Note Repeat schakelt Latch om. Chords keert terug naar de akkoordinstellingen terwijl Arp doorgaat. Druk met de Arp-instellingen geopend opnieuw op Note Repeat om Arp uit te zetten.
+
+Kies Strum als Arp Type om akkoordnoten kort na elkaar te laten beginnen. Stel op de pagina Strum de tijd tussen de eerste en laatste noot in; Direction biedt Up, Down of Alternate. Elke padaanslag speelt één strum. Type Chord herhaalt strums op het ritmische raster; ze worden zo nodig ingekort om binnen Rate en Gate te passen. Gebruik een polyfoon instrument of een chromatisch ingedeelde sample.
+
+Bij zelfstandige bediening regelen Play, Stop en Rec het lokale patroon. Als Live-bediening onder Windows is verbonden, bedienen deze knoppen het transport van Live.
+
+Tik in de lokale Step-sequencer op een pad om een stap toe te voegen of te verwijderen. Houd een stap ingedrukt om de parameters te zien. Kies Velocity, Length of Chance met de pijlen en draai aan de encoder. Shift vergroot de wijzigingen. Houd meerdere stappen ingedrukt om ze samen te bewerken. Laat de pads los om terug te gaan naar Step. Length is de duur als percentage van een rasterstap. Chance is de kans dat een noot bij elke herhaling van het patroon klinkt.
+
+Met Padkleur voor instrumenten pas je zelfstandige Pad Mode, Keyboard en Chords aan. Onder Windows staat dit op Controller; onder Android in Instellingen. Grondtonen hebben een contrasterende kleur.
+
+Kies in de MIDI-instellingen Vaste nootlengte voor Keyboard Arp en stel 1 tot 2000 ms in. Verschillende toonhoogtes kunnen overlappen; een herhaalde toonhoogte start een nieuwe noot. De pagina Length van Arp wijzigt de duur in stappen van 10 ms. Voor een tempoafhankelijke duur zet je vaste lengte uit onder Windows of kies je Arp-gate volgen onder Android. De release van het instrument bepaalt de uitklank na note-off.

@@ -1,0 +1,11 @@
+Your instrument app supplies the sound. Use these steps to check its MIDI connection.
+
+1. Select Deluxe Mikro Manager as a MIDI input in your instrument or music app.
+2. Load an instrument and a sound or sample, then check its volume and audio output.
+3. In a DAW, route the MIDI input to the instrument track and arm the track or enable monitoring.
+4. In Manager, turn off Pause manager. On Windows, also turn off Controller standby. On Android, connect Mikro and allow USB access.
+5. Press Pad Mode or Keyboard and play a few pads. For a sampled instrument, choose a bank containing its mapped notes.
+
+In Live, enable Track for the Deluxe Mikro Manager MIDI input. For ordinary MIDI playing, select that input on your instrument track. Live control-surface setup is on the Ableton Live page in Manager.
+
+If the connection needs attention, use the action shown by Manager. On Windows, Data > Logs > View report shows connection details. On Android, open About > Diagnostics. Review a support report before sending it to acceleratordeluxe@gmail.com.

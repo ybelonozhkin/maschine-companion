@@ -1,0 +1,7 @@
+Ihre Instrumenten-App erzeugt den Klang. Verbinden Sie Mikro über einen USB-Host-Anschluss mit Ihrem Android-Gerät. Ein kompatibler USB-Hub kann bei Bedarf zusätzliche Stromversorgung liefern. Öffnen Sie Deluxe Mikro Manager, tippen Sie auf Mikro verbinden und erlauben Sie den USB-Zugriff.
+
+Wählen Sie Deluxe Mikro Manager als MIDI-Eingang Ihrer Instrumenten-App. Manager hält die Verbindung, während Sie die Instrumenten-App verwenden. Controller enthält die Spielsteuerung, Einstellungen die MIDI- und Anzeigeoptionen.
+
+Wählen Sie Language in Einstellungen oder im oberen Menü. Systemstandard folgt der Gerätesprache, sofern eine passende Übersetzung vorhanden ist. Auf unterstützten Android-Versionen wird die Auswahl mit den App-Spracheinstellungen des Systems synchronisiert.
+
+Patterns enthält das lokale Pattern und die MIDI-Freigabe. Sicherungen liegen in Downloads / Deluxe Mikro Manager / MIDI Autosave. Letzte MIDI-Datei teilen öffnet die Android-Freigabeauswahl.

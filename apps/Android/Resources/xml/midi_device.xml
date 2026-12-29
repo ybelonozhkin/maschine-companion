@@ -1,0 +1,6 @@
+<devices>
+  <device manufacturer="Accelerator Deluxe" product="Deluxe Mikro Manager">
+    <input-port name="MIDI Clock" />
+    <output-port name="Mikro MIDI" />
+  </device>
+</devices>

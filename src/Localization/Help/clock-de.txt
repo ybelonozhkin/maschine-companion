@@ -1,0 +1,9 @@
+Der interne Takt synchronisiert Note Repeat, Arp und das lokale Step-Pattern. Tempo bestimmt die Geschwindigkeit. Play und Stop steuern das lokale Pattern.
+
+Wählen Sie zur Synchronisation mit einer anderen Musik-App einen externen MIDI-Takteingang und senden Sie den Takt dieser App dorthin. Das Timing folgt dem empfangenen Takt. Falls die App MIDI Start, Continue und Stop sendet, steuern diese Nachrichten die lokale Wiedergabe.
+
+Wählen Sie unter Windows im Tray MIDI > Externe MIDI > Externe Eingabe. Bei ausgewähltem Eingang Deluxe Mikro Manager Send senden Sie den Takt aus der Musik-App an deren MIDI-Ausgang Deluxe Mikro Manager.
+
+Wählen Sie unter Android Externer MIDI-Takt in Einstellungen und senden Sie den Takt an den MIDI Clock-Eingang von Manager.
+
+Aufgenommene oder bearbeitete lokale Patterns werden automatisch als MIDI gespeichert. Ihre Instrumenten-App erzeugt den Klang.

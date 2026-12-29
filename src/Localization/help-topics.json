@@ -1,0 +1,548 @@
+[
+  {
+    "topic": "clock",
+    "platform": "common",
+    "language": "en",
+    "title": "help.clock.title",
+    "resource": "clock-en"
+  },
+  {
+    "topic": "playing",
+    "platform": "common",
+    "language": "en",
+    "title": "help.playing.title",
+    "resource": "playing-en"
+  },
+  {
+    "topic": "setup",
+    "platform": "windows",
+    "language": "en",
+    "title": "help.setup.title",
+    "resource": "windows-setup-en"
+  },
+  {
+    "topic": "setup",
+    "platform": "android",
+    "language": "en",
+    "title": "help.setup.title",
+    "resource": "android-setup-en"
+  },
+  {
+    "topic": "sound",
+    "platform": "common",
+    "language": "en",
+    "title": "help.sound.title",
+    "resource": "sound-en"
+  },
+  {
+    "topic": "patterns",
+    "platform": "common",
+    "language": "en",
+    "title": "help.patterns.title",
+    "resource": "patterns-en"
+  },
+  {
+    "topic": "clock",
+    "platform": "common",
+    "language": "de",
+    "title": "help.clock.title",
+    "resource": "clock-de"
+  },
+  {
+    "topic": "playing",
+    "platform": "common",
+    "language": "de",
+    "title": "help.playing.title",
+    "resource": "playing-de"
+  },
+  {
+    "topic": "setup",
+    "platform": "windows",
+    "language": "de",
+    "title": "help.setup.title",
+    "resource": "windows-setup-de"
+  },
+  {
+    "topic": "setup",
+    "platform": "android",
+    "language": "de",
+    "title": "help.setup.title",
+    "resource": "android-setup-de"
+  },
+  {
+    "topic": "sound",
+    "platform": "common",
+    "language": "de",
+    "title": "help.sound.title",
+    "resource": "sound-de"
+  },
+  {
+    "topic": "patterns",
+    "platform": "common",
+    "language": "de",
+    "title": "help.patterns.title",
+    "resource": "patterns-de"
+  },
+  {
+    "topic": "clock",
+    "platform": "common",
+    "language": "fr",
+    "title": "help.clock.title",
+    "resource": "clock-fr"
+  },
+  {
+    "topic": "playing",
+    "platform": "common",
+    "language": "fr",
+    "title": "help.playing.title",
+    "resource": "playing-fr"
+  },
+  {
+    "topic": "setup",
+    "platform": "windows",
+    "language": "fr",
+    "title": "help.setup.title",
+    "resource": "windows-setup-fr"
+  },
+  {
+    "topic": "setup",
+    "platform": "android",
+    "language": "fr",
+    "title": "help.setup.title",
+    "resource": "android-setup-fr"
+  },
+  {
+    "topic": "sound",
+    "platform": "common",
+    "language": "fr",
+    "title": "help.sound.title",
+    "resource": "sound-fr"
+  },
+  {
+    "topic": "patterns",
+    "platform": "common",
+    "language": "fr",
+    "title": "help.patterns.title",
+    "resource": "patterns-fr"
+  },
+  {
+    "topic": "clock",
+    "platform": "common",
+    "language": "es",
+    "title": "help.clock.title",
+    "resource": "clock-es"
+  },
+  {
+    "topic": "playing",
+    "platform": "common",
+    "language": "es",
+    "title": "help.playing.title",
+    "resource": "playing-es"
+  },
+  {
+    "topic": "setup",
+    "platform": "windows",
+    "language": "es",
+    "title": "help.setup.title",
+    "resource": "windows-setup-es"
+  },
+  {
+    "topic": "setup",
+    "platform": "android",
+    "language": "es",
+    "title": "help.setup.title",
+    "resource": "android-setup-es"
+  },
+  {
+    "topic": "sound",
+    "platform": "common",
+    "language": "es",
+    "title": "help.sound.title",
+    "resource": "sound-es"
+  },
+  {
+    "topic": "patterns",
+    "platform": "common",
+    "language": "es",
+    "title": "help.patterns.title",
+    "resource": "patterns-es"
+  },
+  {
+    "topic": "clock",
+    "platform": "common",
+    "language": "it",
+    "title": "help.clock.title",
+    "resource": "clock-it"
+  },
+  {
+    "topic": "playing",
+    "platform": "common",
+    "language": "it",
+    "title": "help.playing.title",
+    "resource": "playing-it"
+  },
+  {
+    "topic": "setup",
+    "platform": "windows",
+    "language": "it",
+    "title": "help.setup.title",
+    "resource": "windows-setup-it"
+  },
+  {
+    "topic": "setup",
+    "platform": "android",
+    "language": "it",
+    "title": "help.setup.title",
+    "resource": "android-setup-it"
+  },
+  {
+    "topic": "sound",
+    "platform": "common",
+    "language": "it",
+    "title": "help.sound.title",
+    "resource": "sound-it"
+  },
+  {
+    "topic": "patterns",
+    "platform": "common",
+    "language": "it",
+    "title": "help.patterns.title",
+    "resource": "patterns-it"
+  },
+  {
+    "topic": "clock",
+    "platform": "common",
+    "language": "nl",
+    "title": "help.clock.title",
+    "resource": "clock-nl"
+  },
+  {
+    "topic": "playing",
+    "platform": "common",
+    "language": "nl",
+    "title": "help.playing.title",
+    "resource": "playing-nl"
+  },
+  {
+    "topic": "setup",
+    "platform": "windows",
+    "language": "nl",
+    "title": "help.setup.title",
+    "resource": "windows-setup-nl"
+  },
+  {
+    "topic": "setup",
+    "platform": "android",
+    "language": "nl",
+    "title": "help.setup.title",
+    "resource": "android-setup-nl"
+  },
+  {
+    "topic": "sound",
+    "platform": "common",
+    "language": "nl",
+    "title": "help.sound.title",
+    "resource": "sound-nl"
+  },
+  {
+    "topic": "patterns",
+    "platform": "common",
+    "language": "nl",
+    "title": "help.patterns.title",
+    "resource": "patterns-nl"
+  },
+  {
+    "topic": "clock",
+    "platform": "common",
+    "language": "pl",
+    "title": "help.clock.title",
+    "resource": "clock-pl"
+  },
+  {
+    "topic": "playing",
+    "platform": "common",
+    "language": "pl",
+    "title": "help.playing.title",
+    "resource": "playing-pl"
+  },
+  {
+    "topic": "setup",
+    "platform": "windows",
+    "language": "pl",
+    "title": "help.setup.title",
+    "resource": "windows-setup-pl"
+  },
+  {
+    "topic": "setup",
+    "platform": "android",
+    "language": "pl",
+    "title": "help.setup.title",
+    "resource": "android-setup-pl"
+  },
+  {
+    "topic": "sound",
+    "platform": "common",
+    "language": "pl",
+    "title": "help.sound.title",
+    "resource": "sound-pl"
+  },
+  {
+    "topic": "patterns",
+    "platform": "common",
+    "language": "pl",
+    "title": "help.patterns.title",
+    "resource": "patterns-pl"
+  },
+  {
+    "topic": "clock",
+    "platform": "common",
+    "language": "ja",
+    "title": "help.clock.title",
+    "resource": "clock-ja"
+  },
+  {
+    "topic": "playing",
+    "platform": "common",
+    "language": "ja",
+    "title": "help.playing.title",
+    "resource": "playing-ja"
+  },
+  {
+    "topic": "setup",
+    "platform": "windows",
+    "language": "ja",
+    "title": "help.setup.title",
+    "resource": "windows-setup-ja"
+  },
+  {
+    "topic": "setup",
+    "platform": "android",
+    "language": "ja",
+    "title": "help.setup.title",
+    "resource": "android-setup-ja"
+  },
+  {
+    "topic": "sound",
+    "platform": "common",
+    "language": "ja",
+    "title": "help.sound.title",
+    "resource": "sound-ja"
+  },
+  {
+    "topic": "patterns",
+    "platform": "common",
+    "language": "ja",
+    "title": "help.patterns.title",
+    "resource": "patterns-ja"
+  },
+  {
+    "topic": "clock",
+    "platform": "common",
+    "language": "pt-PT",
+    "title": "help.clock.title",
+    "resource": "clock-pt-pt"
+  },
+  {
+    "topic": "playing",
+    "platform": "common",
+    "language": "pt-PT",
+    "title": "help.playing.title",
+    "resource": "playing-pt-pt"
+  },
+  {
+    "topic": "setup",
+    "platform": "windows",
+    "language": "pt-PT",
+    "title": "help.setup.title",
+    "resource": "windows-setup-pt-pt"
+  },
+  {
+    "topic": "setup",
+    "platform": "android",
+    "language": "pt-PT",
+    "title": "help.setup.title",
+    "resource": "android-setup-pt-pt"
+  },
+  {
+    "topic": "sound",
+    "platform": "common",
+    "language": "pt-PT",
+    "title": "help.sound.title",
+    "resource": "sound-pt-pt"
+  },
+  {
+    "topic": "patterns",
+    "platform": "common",
+    "language": "pt-PT",
+    "title": "help.patterns.title",
+    "resource": "patterns-pt-pt"
+  },
+  {
+    "topic": "clock",
+    "platform": "common",
+    "language": "pt-BR",
+    "title": "help.clock.title",
+    "resource": "clock-pt-br"
+  },
+  {
+    "topic": "playing",
+    "platform": "common",
+    "language": "pt-BR",
+    "title": "help.playing.title",
+    "resource": "playing-pt-br"
+  },
+  {
+    "topic": "setup",
+    "platform": "windows",
+    "language": "pt-BR",
+    "title": "help.setup.title",
+    "resource": "windows-setup-pt-br"
+  },
+  {
+    "topic": "setup",
+    "platform": "android",
+    "language": "pt-BR",
+    "title": "help.setup.title",
+    "resource": "android-setup-pt-br"
+  },
+  {
+    "topic": "sound",
+    "platform": "common",
+    "language": "pt-BR",
+    "title": "help.sound.title",
+    "resource": "sound-pt-br"
+  },
+  {
+    "topic": "patterns",
+    "platform": "common",
+    "language": "pt-BR",
+    "title": "help.patterns.title",
+    "resource": "patterns-pt-br"
+  },
+  {
+    "topic": "clock",
+    "platform": "common",
+    "language": "es-MX",
+    "title": "help.clock.title",
+    "resource": "clock-es-mx"
+  },
+  {
+    "topic": "playing",
+    "platform": "common",
+    "language": "es-MX",
+    "title": "help.playing.title",
+    "resource": "playing-es-mx"
+  },
+  {
+    "topic": "setup",
+    "platform": "windows",
+    "language": "es-MX",
+    "title": "help.setup.title",
+    "resource": "windows-setup-es-mx"
+  },
+  {
+    "topic": "setup",
+    "platform": "android",
+    "language": "es-MX",
+    "title": "help.setup.title",
+    "resource": "android-setup-es-mx"
+  },
+  {
+    "topic": "sound",
+    "platform": "common",
+    "language": "es-MX",
+    "title": "help.sound.title",
+    "resource": "sound-es-mx"
+  },
+  {
+    "topic": "patterns",
+    "platform": "common",
+    "language": "es-MX",
+    "title": "help.patterns.title",
+    "resource": "patterns-es-mx"
+  },
+  {
+    "topic": "clock",
+    "platform": "common",
+    "language": "ru",
+    "title": "help.clock.title",
+    "resource": "clock-ru"
+  },
+  {
+    "topic": "playing",
+    "platform": "common",
+    "language": "ru",
+    "title": "help.playing.title",
+    "resource": "playing-ru"
+  },
+  {
+    "topic": "setup",
+    "platform": "windows",
+    "language": "ru",
+    "title": "help.setup.title",
+    "resource": "windows-setup-ru"
+  },
+  {
+    "topic": "setup",
+    "platform": "android",
+    "language": "ru",
+    "title": "help.setup.title",
+    "resource": "android-setup-ru"
+  },
+  {
+    "topic": "sound",
+    "platform": "common",
+    "language": "ru",
+    "title": "help.sound.title",
+    "resource": "sound-ru"
+  },
+  {
+    "topic": "patterns",
+    "platform": "common",
+    "language": "ru",
+    "title": "help.patterns.title",
+    "resource": "patterns-ru"
+  },
+  {
+    "topic": "clock",
+    "platform": "common",
+    "language": "ko",
+    "title": "help.clock.title",
+    "resource": "clock-ko"
+  },
+  {
+    "topic": "playing",
+    "platform": "common",
+    "language": "ko",
+    "title": "help.playing.title",
+    "resource": "playing-ko"
+  },
+  {
+    "topic": "setup",
+    "platform": "windows",
+    "language": "ko",
+    "title": "help.setup.title",
+    "resource": "windows-setup-ko"
+  },
+  {
+    "topic": "setup",
+    "platform": "android",
+    "language": "ko",
+    "title": "help.setup.title",
+    "resource": "android-setup-ko"
+  },
+  {
+    "topic": "sound",
+    "platform": "common",
+    "language": "ko",
+    "title": "help.sound.title",
+    "resource": "sound-ko"
+  },
+  {
+    "topic": "patterns",
+    "platform": "common",
+    "language": "ko",
+    "title": "help.patterns.title",
+    "resource": "patterns-ko"
+  }
+]

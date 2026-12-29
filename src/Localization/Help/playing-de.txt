@@ -1,0 +1,19 @@
+Ihre Instrumenten-App erzeugt den Klang. Verbinden Sie Mikro und wählen Sie Deluxe Mikro Manager als MIDI-Eingang des Instruments. Schalten Sie in einer DAW die Instrumentenspur aufnahmebereit oder aktivieren Sie das Monitoring.
+
+Pad Mode spielt eine Bank mit 16 Noten. Drehen Sie den Encoder, um die Bank zu wechseln. Keyboard ordnet die Pads nach einer Tonleiter an. Chords spielt einen Akkord pro Pad. Note Repeat wiederholt gehaltene Pads; in Keyboard und Chords steuert es Arp.
+
+Drücken Sie in Keyboard den Encoder, um die Startoktave für den aktuellen Grundton zurückzusetzen. Halten Sie Shift und drücken Sie den Encoder, um Grundton und Startnote auf das mittlere C (MIDI 60) zurückzusetzen.
+
+Drücken Sie Chords für die Akkordeinstellungen. Wählen Sie mit den Pfeilen Bank, Type, Root Note, Scale, Scale Mode, Inversion oder Voicing und ändern Sie den Wert mit dem Encoder. Mit Shift ändert sich Root Note in Oktavschritten. Harmonizer bildet den gewählten Akkordtyp auf jedem Pad. Triads, Sevenths, Suspended/Add9 und Open bieten spielbereite Voicings nach musikalischen Regeln. Keyboard und Chords teilen sich Root Note und Scale. Chords ist experimentell.
+
+Drücken Sie in Chords auf Note Repeat, um Arp zu öffnen. Type bestimmt die Notenfolge: Up, Down, Up-Down, Played oder Chord. Played folgt der Reihenfolge Ihrer Pad-Anschläge; Chord wiederholt alle gehaltenen Akkorde gemeinsam. Shift + Note Repeat schaltet Latch um. Chords führt zu den Akkordeinstellungen zurück, während Arp weiterläuft. Drücken Sie Note Repeat erneut, während die Arp-Einstellungen geöffnet sind, um Arp auszuschalten.
+
+Wählen Sie Strum als Arp Type für einen kurzen, versetzten Akkordanschlag. Auf der Seite Strum stellen Sie die Zeit zwischen erster und letzter Note ein; Direction bietet Up, Down oder Alternate. Jeder Pad-Anschlag spielt einen Strum. Mit Type Chord wiederholt sich der Strum im rhythmischen Raster; seine Dauer wird bei Bedarf an Rate und Gate angepasst. Verwenden Sie ein polyphones Instrument oder ein chromatisch belegtes Sample.
+
+Bei eigenständiger Steuerung bedienen Play, Stop und Rec das lokale Pattern. Bei verbundener Live-Steuerung unter Windows bedienen sie den Transport von Live.
+
+Im lokalen Step-Sequencer fügt ein kurzes Antippen einen Schritt hinzu oder entfernt ihn. Halten Sie einen Schritt für seine Parameter. Wählen Sie Velocity, Length oder Chance mit den Pfeilen und ändern Sie den Wert mit dem Encoder. Shift vergrößert die Änderungsschritte. Mehrere gehaltene Schritte lassen sich gemeinsam bearbeiten. Lassen Sie die Pads los, um zur Step-Seite zurückzukehren. Length ist die Länge in Prozent eines Rasterschritts. Chance ist die Wahrscheinlichkeit, mit der eine Note bei jedem Pattern-Durchlauf gespielt wird.
+
+Pad-Farbe für Instrumente passt Pad Mode, Keyboard und Chords beim eigenständigen Spielen an. Unter Windows finden Sie die Option auf Controller, unter Android in Einstellungen. Grundtöne erhalten eine Kontrastfarbe.
+
+Wählen Sie in den MIDI-Einstellungen Feste Keyboard-Arp-Notenlänge und stellen Sie 1 bis 2000 ms ein. Unterschiedliche Tonhöhen können sich überlappen; eine wiederholte Tonhöhe beginnt eine neue Note. Die Arp-Seite Length ändert die Dauer in 10-ms-Schritten. Für eine tempoabhängige Länge schalten Sie die feste Länge unter Windows aus oder wählen unter Android Arp-Gate folgen. Die Release-Einstellung des Instruments formt den Ausklang nach Note-off.

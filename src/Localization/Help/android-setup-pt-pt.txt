@@ -1,0 +1,7 @@
+A aplicação do instrumento produz o som. Ligue o Mikro ao dispositivo Android através de USB em modo host. Um hub USB compatível pode fornecer alimentação adicional. Abra o Deluxe Mikro Manager, toque em Ligar Mikro e permita o acesso USB.
+
+No instrumento MIDI, escolha Deluxe Mikro Manager como entrada. O Manager mantém a ligação enquanto usa o instrumento. Controlador contém os controlos para tocar; Definições contém as preferências MIDI e de ecrã.
+
+Escolha Language em Definições ou no menu superior. Predefinição do sistema segue o idioma do dispositivo quando existe uma tradução. Nas versões Android compatíveis, a escolha é sincronizada com o idioma da aplicação nas definições do sistema.
+
+Padrões contém o padrão local e a partilha MIDI. As cópias ficam em Downloads / Deluxe Mikro Manager / MIDI Autosave. Partilhar último MIDI abre o menu de partilha do Android.

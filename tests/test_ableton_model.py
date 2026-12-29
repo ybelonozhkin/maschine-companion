@@ -2,7 +2,7 @@ import importlib.util
 import pathlib
 import unittest
 
-path = pathlib.Path(__file__).parents[1] / "ableton" / "MikroCompanion" / "model.py"
+path = pathlib.Path(__file__).parents[1] / "integrations" / "ableton" / "Deluxe_Mikro_Manager" / "model.py"
 spec = importlib.util.spec_from_file_location("mikro_model", path)
 model = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(model)

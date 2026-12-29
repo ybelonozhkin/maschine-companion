@@ -1,0 +1,9 @@
+Zegar wewnętrzny synchronizuje Note Repeat, Arp i lokalny pattern Step. Tempo ustawia prędkość. Play i Stop sterują lokalnym patternem.
+
+Aby synchronizować z inną aplikacją muzyczną, wybierz zewnętrzne wejście zegara MIDI i wyślij do niego zegar z tej aplikacji. Rytm podąża za odbieranym zegarem. Jeśli aplikacja wysyła MIDI Start, Continue i Stop, komunikaty te sterują lokalnym odtwarzaniem.
+
+W Windows wybierz w zasobniku MIDI > Zewnętrzne MIDI > Wejście zewnętrzne. Przy wejściu Deluxe Mikro Manager Send wysyłaj zegar z aplikacji na jej wyjście MIDI Deluxe Mikro Manager.
+
+W Androidzie wybierz Zewnętrzny zegar MIDI w Ustawieniach i wyślij zegar na wejście MIDI Clock menedżera.
+
+Nagrane lub edytowane lokalne patterny zapisują się automatycznie jako MIDI. Dźwięk pochodzi z aplikacji instrumentu.

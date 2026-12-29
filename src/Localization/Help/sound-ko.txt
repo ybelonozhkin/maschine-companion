@@ -1,0 +1,11 @@
+소리는 악기 앱에서 나옵니다. 다음 순서로 MIDI 연결을 확인하세요.
+
+1. 악기나 음악 앱의 MIDI 입력으로 Deluxe Mikro Manager를 선택하세요.
+2. 악기와 프리셋 또는 샘플을 불러오고 볼륨과 오디오 출력을 확인하세요.
+3. DAW에서는 MIDI 입력을 악기 트랙으로 연결하고 녹음 대기 또는 모니터링을 켜세요.
+4. Manager 일시 정지를 끄세요. Windows에서는 컨트롤러 대기 모드도 끄세요. Android에서는 Mikro를 연결하고 USB 액세스를 허용하세요.
+5. Pad Mode 또는 Keyboard를 누르고 패드를 연주하세요. 샘플 악기에서는 소리가 배정된 노트가 포함된 뱅크를 선택하세요.
+
+Live에서는 Deluxe Mikro Manager MIDI 입력의 Track을 켜세요. 일반 MIDI 연주에서는 악기 트랙의 입력으로 해당 포트를 선택하세요. Live 컨트롤 서피스 설정은 Manager의 Ableton Live 페이지에 있습니다.
+
+연결을 확인해야 하면 Manager에 표시된 작업을 수행하세요. Windows에서는 데이터 > 로그 > 보고서 보기, Android에서는 정보 > 진단에서 연결 정보를 확인할 수 있습니다. acceleratordeluxe@gmail.com으로 보내기 전에 지원 보고서의 내용을 확인하세요.

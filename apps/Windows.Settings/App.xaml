@@ -1,0 +1,12 @@
+<Application x:Class="DeluxeMikroManager.SettingsApp.SettingsApplication"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:controls="using:Microsoft.UI.Xaml.Controls">
+ <Application.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries>
+  <controls:XamlControlsResources />
+ </ResourceDictionary.MergedDictionaries>
+  <Style x:Key="PageSurface" TargetType="Grid"><Setter Property="Background" Value="{ThemeResource ApplicationPageBackgroundThemeBrush}" /></Style>
+  <Style x:Key="CardSurface" TargetType="Border"><Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" /><Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" /></Style>
+  <Style x:Key="TableCellSurface" TargetType="Border"><Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" /></Style>
+ </ResourceDictionary></Application.Resources>
+</Application>

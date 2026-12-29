@@ -1,0 +1,21 @@
+Grabar un patrón local
+
+1. Elige Pad Mode, Keyboard o Chords.
+2. Pulsa Rec, toca las notas y vuelve a pulsar Rec para terminar la grabación.
+3. Usa Play y Stop para reproducir el patrón local.
+
+Crear un patrón con Step
+
+1. Elige un sonido y pulsa Step.
+2. Toca los pads para añadir o quitar pasos. El primer paso de un patrón vacío inicia la reproducción si hay reloj disponible.
+3. Mantén un paso, elige Velocity, Length o Chance con las flechas y gira el encoder. Shift permite cambios mayores. Suelta el pad para volver al patrón.
+
+Los patrones locales se guardan automáticamente en MIDI con notas, velocidades y duraciones. El sonido lo produce tu instrumento.
+
+En Windows, abre Datos > Copias de patrones MIDI > Abrir carpeta. Los archivos están en Documents / Deluxe Mikro Manager / MIDI Autosave. Secuenciador por pasos > Guardar archivo MIDI… en la bandeja exporta una copia adicional a la ubicación elegida.
+
+En Android, abre Patrones y elige Compartir último MIDI. Las copias están en Downloads / Deluxe Mikro Manager / MIDI Autosave.
+
+Abre una copia MIDI en tu aplicación musical y elige un instrumento para seguir editando y tocando. Crear un patrón local nuevo conserva las copias anteriores en su carpeta.
+
+Estos pasos corresponden al patrón local de Manager. Con los controles de Live conectados en Windows, Play, Stop y Rec controlan el transporte de Live y Step edita un clip de Live.

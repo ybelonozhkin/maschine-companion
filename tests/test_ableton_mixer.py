@@ -4,7 +4,7 @@ import pathlib
 import types
 import unittest
 
-path = pathlib.Path(__file__).parents[1] / "ableton/MikroCompanion/mixer.py"
+path = pathlib.Path(__file__).parents[1] / "integrations/ableton/Deluxe_Mikro_Manager/mixer.py"
 spec = importlib.util.spec_from_file_location("mixer_test", path)
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)

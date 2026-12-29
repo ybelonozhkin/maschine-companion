@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-android36.0</TargetFramework>
+    <SupportedOSPlatformVersion>29</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <ApplicationId>com.acceleratordeluxe.mikromanager</ApplicationId>
+    <RootNamespace>DeluxeMikroManager.AndroidApp</RootNamespace>
+    <ApplicationTitle>Deluxe Mikro Manager</ApplicationTitle>
+    <ApplicationDisplayVersion>$(ProductVersion)</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <RuntimeIdentifier>android-arm64</RuntimeIdentifier>
+    <LangVersion>latest</LangVersion>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <AndroidPackageFormats>apk</AndroidPackageFormats>
+    <AndroidLinkMode>None</AndroidLinkMode>
+    <AndroidNeedsInternetPermission>false</AndroidNeedsInternetPermission>
+    <AndroidIncludeDebugSymbols>false</AndroidIncludeDebugSymbols>
+    <AndroidEnableMarshalMethods>false</AndroidEnableMarshalMethods>
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <PublishTrimmed>false</PublishTrimmed>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Xamarin.Google.Android.Material" Version="1.14.0.6" />
+    <ProjectReference Include="../../src/Diagnostics/DeluxeMikroManager.Diagnostics.csproj" />
+    <ProjectReference Include="../../src/Localization/DeluxeMikroManager.Localization.csproj" />
+
+    <AndroidResource Include="..\..\packaging\windows\Assets\Logo150.png" Link="Resources\drawable-nodpi\dmm_launcher_artwork.png" />
+    <Compile Include="App\**\*.cs" />
+    <ProjectReference Include="..\..\src\Engine\DeluxeMikroManager.Engine.csproj" />
+    <AndroidAsset Include="..\..\ANDROID-NOTICES.md" Link="Notices\THIRD-PARTY-NOTICES.md" />
+    <AndroidAsset Include="..\..\LICENSES\dotnet-android-MIT.txt;..\..\LICENSES\dotnet-android-THIRD-PARTY-NOTICES.txt;..\..\LICENSES\helvetica-x11-LICENSE.txt;..\..\LICENSES\additional-copyright-notices.txt" Link="Notices\LICENSES\%(Filename)%(Extension)" />
+    <AndroidAsset Include="..\..\LICENSES\android-material-NOTICES.txt;..\..\LICENSES\material-icons-Apache-2.0.txt" Link="Notices\LICENSES\%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

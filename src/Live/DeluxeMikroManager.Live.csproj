@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <AssemblyName>DeluxeMikroManager.Live</AssemblyName>
+    <Description>Portable desktop controller coordinator, Live script protocol and MIDI commands. Hosts supply OS adapters.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Engine/DeluxeMikroManager.Engine.csproj" />
+  </ItemGroup>
+</Project>

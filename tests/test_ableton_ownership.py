@@ -3,7 +3,7 @@ import pathlib
 from types import SimpleNamespace as Node
 import unittest
 
-spec = importlib.util.spec_from_file_location('ownership', pathlib.Path(__file__).parents[1] / 'ableton/MikroCompanion/ownership.py')
+spec = importlib.util.spec_from_file_location('ownership', pathlib.Path(__file__).parents[1] / 'integrations/ableton/Deluxe_Mikro_Manager/ownership.py')
 ownership = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ownership)
 
@@ -38,6 +38,17 @@ class Tests(unittest.TestCase):
 
     def test_ambiguous_plugin_metadata_blocks_takeover(self):
         self.assertEqual(ownership.inspect_song(self.song(Node(devices=[Device('PluginDevice')]))), (False, 0, True))
+
+    def test_unambiguous_names_skip_secondary_property_reads(self):
+        class Known:
+            class_display_name = 'Operator'
+
+            @property
+            def class_name(self):
+                raise AssertionError('redundant read')
+
+        song = self.song(Node(devices=[Known()]))
+        self.assertEqual(ownership.inspect_song(song), (False, 0, False))
 
     def test_deleted_handle_blocks_takeover(self):
         class Deleted:

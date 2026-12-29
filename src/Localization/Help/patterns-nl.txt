@@ -1,0 +1,21 @@
+Een lokaal patroon opnemen
+
+1. Kies Pad Mode, Keyboard of Chords.
+2. Druk op Rec, speel de noten en druk opnieuw op Rec om de opname te beëindigen.
+3. Gebruik Play en Stop om het lokale patroon af te spelen.
+
+Een patroon maken met Step
+
+1. Kies een klank en druk op Step.
+2. Tik op pads om stappen toe te voegen of te verwijderen. De eerste stap in een leeg patroon start het afspelen als er een klok beschikbaar is.
+3. Houd een stap ingedrukt, kies Velocity, Length of Chance met de pijlen en draai aan de encoder. Shift vergroot de wijzigingen. Laat de pad los om terug te keren naar het patroon.
+
+Lokale patronen worden automatisch als MIDI opgeslagen met noten, aanslagsterktes en lengtes. Het geluid komt uit je instrument-app.
+
+Open onder Windows Gegevens > MIDI-patroonback-ups > Map openen. De bestanden staan in Documents / Deluxe Mikro Manager / MIDI Autosave. Step-sequencer > MIDI-bestand opslaan… in het systeemvak exporteert een extra kopie naar een gekozen locatie.
+
+Open onder Android Patronen en kies Laatste MIDI delen. Back-ups staan in Downloads / Deluxe Mikro Manager / MIDI Autosave.
+
+Open een MIDI-back-up in je muziek-app en kies een instrument om verder te werken. Een nieuw lokaal patroon laat eerdere back-ups in hun map staan.
+
+Deze stappen gelden voor het lokale patroon van Manager. Bij verbonden Live-bediening onder Windows bedienen Play, Stop en Rec het transport van Live en bewerkt Step een Live-clip.

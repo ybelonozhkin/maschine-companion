@@ -1,0 +1,7 @@
+Je instrument-app maakt het geluid. Sluit Mikro via een USB-hostverbinding aan op je Android-apparaat. Een geschikte USB-hub kan zo nodig extra voeding leveren. Open Deluxe Mikro Manager, tik op Mikro verbinden en geef toestemming voor USB-toegang.
+
+Kies in je MIDI-instrument Deluxe Mikro Manager als ingang. Manager houdt de verbinding in stand terwijl je de instrument-app gebruikt. Controller bevat de speelbediening; Instellingen bevat MIDI- en schermvoorkeuren.
+
+Kies Language in Instellingen of het bovenste menu. Systeemstandaard volgt de apparaattaal als er een vertaling beschikbaar is. Op ondersteunde Android-versies is deze keuze gesynchroniseerd met de app-taal in de systeeminstellingen.
+
+Patronen bevat het lokale patroon en MIDI delen. Back-ups staan in Downloads / Deluxe Mikro Manager / MIDI Autosave. Laatste MIDI delen opent het Android-deelmenu.

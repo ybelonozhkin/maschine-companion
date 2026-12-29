@@ -5,3 +5,9 @@
 *.md text eol=lf
 *.yml text eol=lf
 *.ini text eol=crlf
+
+apps/Android/Resources/xml/locales_config.xml text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+*.props text eol=lf
+src/Localization/Help/*.txt text eol=lf

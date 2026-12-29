@@ -1,0 +1,19 @@
+音は音源アプリから出力されます。Mikro を接続し、音源の MIDI 入力に Deluxe Mikro Manager を選びます。DAW では音源トラックを録音待機にするか、モニタリングを有効にします。
+
+Pad Mode は 16 ノートのバンクを演奏します。エンコーダーを回すとバンクが変わります。Keyboard は音階に沿った配列、Chords はパッドごとにコードを演奏します。Note Repeat は押しているパッドを繰り返し、Keyboard と Chords では Arp を操作します。
+
+Keyboard でエンコーダーを押すと、現在のルート音の開始オクターブがリセットされます。Shift を押しながらエンコーダーを押すと、ルート音と開始ノートが中央の C（MIDI 60）に戻ります。
+
+Chords を押すとコード設定が開きます。矢印で Bank、Type、Root Note、Scale、Scale Mode、Inversion、Voicing を選び、エンコーダーで値を変更します。Root Note は Shift を押しながら操作するとオクターブ単位で変わります。Harmonizer は各パッドに選んだ種類のコードを作ります。Triads、Sevenths、Suspended/Add9、Open は音楽理論に基づくバンクです。Keyboard と Chords は Root Note と Scale を共有します。Chords は実験的な機能です。
+
+Chords で Note Repeat を押すと Arp が開きます。Type でノートの順序を Up、Down、Up-Down、Played、Chord から選びます。Played はパッドを押した順、Chord は押しているコードをまとめて繰り返します。Shift + Note Repeat は Latch を切り替えます。Chords を押すと Arp を続けたままコード設定に戻れます。Arp の設定中に Note Repeat をもう一度押すと Arp がオフになります。
+
+短いストラムには Arp Type の Strum を選びます。Strum ページで最初から最後のノートまでの時間を、Direction で Up、Down、Alternate を選びます。パッドを叩くたびに 1 回演奏します。Type を Chord にするとリズムのグリッドに合わせて繰り返し、Rate と Gate に収まるよう必要に応じてストラムが短くなります。コードを鳴らすにはポリフォニック音源、または半音階で配置されたサンプルを使います。
+
+スタンドアロン操作では Play、Stop、Rec がローカルパターンを操作します。Windows で Live の操作に接続すると、これらのボタンは Live のトランスポートを操作します。
+
+ローカルの Step シーケンサーでは、パッドをタップしてステップを追加・削除します。ステップを押し続けるとパラメーターが表示されます。矢印で Velocity、Length、Chance を選び、エンコーダーで値を変更します。Shift で変更量が大きくなります。複数のステップを押してまとめて編集することもできます。パッドを離すと Step ページに戻ります。Length は現在のグリッドに対する長さの割合、Chance はパターンが繰り返すたびにノートが鳴る確率です。
+
+「音源用パッドの色」でスタンドアロンの Pad Mode、Keyboard、Chords の色を変更できます。Windows では「コントローラー」、Android では「設定」にあります。ルート音は対照的な色になります。
+
+Keyboard Arp では MIDI 設定の「Keyboard Arpの固定ノート長」を選び、1〜2000 ms に設定できます。異なる音高のノートは重ねられ、同じ音高を繰り返すと新しいノートが始まります。Arp の Length ページは 10 ms 刻みで調整します。テンポに連動する長さにするには、Windows では固定長のスイッチをオフにし、Android では「Arpのゲートに追従」を選びます。note-off 後の余韻は音源のリリースで調整します。

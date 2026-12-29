@@ -15,7 +15,7 @@ class MikroInputTests {
   input.Feed(Pad(12,0x40,2000));input.Feed(Pad(12,0x40,2000));Check(activity==6,"unchanged pressure is not activity");
   input.Feed(Pad(12,0x30,0));Check(activity==7&&notes==2,"release activity preserves Note Off");input.Reset();Check(activity==7,"internal reset is not physical activity");
  }
- static int Main(string[] args){
+ public static int Main(string[] args){
   ActivityTests();
   var input=new MikroInput();var on=new List<int>();var velocity=new List<int>();var active=new HashSet<int>();int off=0,peak=0;var transport=new List<MikroTransport>();
   input.Note+=(n,v,down)=>{if(down){Check(active.Add(n),"duplicate note");on.Add(n);velocity.Add(v);peak=Math.Max(peak,active.Count);}else{Check(active.Remove(n),"unmatched release");off++;}};
